@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Find verified automotive spare parts for your vehicle with AUTOVEX VIN and vehicle compatibility tools.">
+<title>AUTOVEX | Vehicle Compatibility</title>
+<link rel="stylesheet" href="style.css">
+<style>
+/* AUTOVEX VEHICLES — VOLTIX INFERNO EDITION */
+.vehicle-page{--vx-red:#ed142b;--vx-orange:#ff6a16;--vx-black:#08090b;--vx-panel:#111316;--vx-line:rgba(255,255,255,.13);margin:0;background:#08090b;color:#f6f6f6;font-family:Arial,Helvetica,sans-serif;}
+.vehicle-page *{box-sizing:border-box}.vehicle-page header{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:18px 6%;background:#08090b;border-bottom:1px solid rgba(237,20,43,.55)}
+.vehicle-page header h1{margin:0;color:#fff;font-size:29px;font-weight:900;font-style:italic;letter-spacing:1px}.vehicle-page header h1 span{color:var(--vx-red)}.vehicle-page header nav{display:flex;align-items:center;gap:clamp(12px,2.4vw,34px);flex-wrap:wrap}.vehicle-page header nav a{color:#ddd;text-decoration:none;font-size:12px;font-weight:800;letter-spacing:1px}.vehicle-page header nav a:hover,.vehicle-page header nav a.active{color:var(--vx-red)}
+.vehicle-hero{position:relative;isolation:isolate;min-height:650px;overflow:hidden;padding:65px 6% 55px;background-color:#090a0c;background-image:linear-gradient(90deg,#08090b 0%,rgba(8,9,11,.97) 28%,rgba(8,9,11,.82) 45%,rgba(8,9,11,.18) 73%,rgba(8,9,11,.05) 100%),linear-gradient(0deg,#08090b 0%,transparent 25%),url('voltix-inferno-front.jpg');background-repeat:no-repeat;background-size:cover;background-position:center 48%;}
+.vehicle-hero:after{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse at 77% 55%,rgba(255,91,14,.12),transparent 38%);pointer-events:none}
+.vehicle-hero-content{position:relative;z-index:1;width:min(100%,720px)}.vehicle-eyebrow{display:inline-block;margin:0 0 18px;padding:8px 14px;border:1px solid var(--vx-red);border-radius:3px;color:#ff5260;font-size:11px;font-weight:900;letter-spacing:2px;text-transform:uppercase}.vehicle-hero h2{max-width:700px;margin:0 0 14px;color:#fff;font-size:clamp(38px,5.3vw,70px);line-height:.98;font-weight:950;letter-spacing:-2px;text-transform:uppercase}.vehicle-hero h2 span{color:var(--vx-red)}.vehicle-hero-intro{max-width:510px;margin:0 0 26px;color:#c7c7c7;font-size:16px;line-height:1.65}
+.vin-finder{width:min(100%,640px);padding:0;margin:0 0 25px;background:transparent;border:0;box-shadow:none}.vin-label{display:block;margin-bottom:10px;color:#ff6b24;font-size:11px;font-weight:900;letter-spacing:1.8px}.vin-finder h3{margin:0 0 8px;color:#fff;font-size:17px;text-transform:uppercase}.vin-finder>p{margin:0 0 13px;color:#aaa;font-size:13px;line-height:1.6}.vin-finder form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}.vin-finder input{min-width:0;min-height:51px;padding:0 16px;border:1px solid #555;border-radius:7px;background:rgba(19,20,22,.92);color:#fff;font-size:14px;outline:none}.vin-finder input:focus,.vin-finder textarea:focus,.vehicle-finder select:focus{border-color:var(--vx-orange);box-shadow:0 0 0 3px rgba(255,106,22,.14)}.vin-finder textarea{grid-column:1/-1;width:100%;padding:12px 15px;border:1px solid #444;border-radius:7px;background:#131416;color:#fff;resize:vertical}.vin-finder button,.vehicle-finder button,.vin-results button{min-height:49px;padding:0 21px;border:1px solid var(--vx-red);border-radius:7px;background:linear-gradient(110deg,#f0142e,#b9081b);color:white;font-size:12px;font-weight:900;letter-spacing:.6px;cursor:pointer}.vin-finder button:hover,.vehicle-finder button:hover,.vin-results button:hover{filter:brightness(1.15);transform:translateY(-1px)}.vin-results{margin-top:12px;color:#eee;font-size:13px;line-height:1.7}.vin-results h3{color:#ff8b37}.vin-results p{margin:5px 0}.vin-note{margin-top:10px!important;color:#888!important;font-size:11px!important}
+.hero-divider{display:flex;align-items:center;gap:14px;width:min(100%,640px);margin:17px 0;color:#aaa;font-size:12px;font-weight:900}.hero-divider:before,.hero-divider:after{content:"";height:1px;flex:1;background:rgba(255,255,255,.2)}.finder-heading{margin:0 0 7px;color:#fff;font-size:24px;font-weight:900}.finder-description{margin:0 0 13px;color:#bdbdbd;font-size:13px}.vehicle-finder{width:min(100%,1000px)}.vehicle-finder-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:10px}.vehicle-finder select{width:100%;min-width:0;min-height:48px;padding:0 14px;border:1px solid #444;border-radius:7px;background:#151719;color:#eee;font-size:13px;outline:none}.vehicle-finder select option{background:#151719;color:#fff}.vehicle-finder button{min-width:145px}.vehicle-finder #finderMessage{min-height:20px;margin:12px 0 0;color:#ffb17e;font-size:12px}.vehicle-finder .products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:18px}
+.featured-vehicles{padding:35px 6% 55px;background:linear-gradient(180deg,#0a0b0d,#101113);border-top:1px solid rgba(255,255,255,.12)}.featured-vehicles h2{display:flex;align-items:center;gap:13px;margin:0 0 22px;color:#fff;font-size:22px;font-weight:900;text-transform:uppercase}.featured-vehicles h2:before{content:"";width:24px;height:4px;background:var(--vx-red);box-shadow:8px 7px 0 var(--vx-orange);transform:skew(-35deg)}.vehicle-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}.vehicle-card{overflow:hidden;padding:9px;border:1px solid #343638;border-radius:9px;background:linear-gradient(145deg,#17191b,#0c0d0f);text-align:center;transition:transform .2s,border-color .2s}.vehicle-card:hover{transform:translateY(-4px);border-color:var(--vx-red)}.vehicle-card img{display:block;width:100%;height:125px;object-fit:contain;background:linear-gradient(135deg,#101214,#202225);border-radius:5px}.vehicle-card h3{margin:10px 0 4px;color:#f5f5f5;font-size:14px}.vehicle-card p{margin:0 0 4px;color:#aaa;font-size:12px}.featured-image-placeholder{height:125px;display:flex;align-items:center;justify-content:center;border-radius:5px;background:#17191b;color:#ff6b24;font-size:13px;font-weight:900;letter-spacing:1px}
+.compatible-product-image{display:block;width:100%;height:190px;object-fit:contain;background:#17191b;border-radius:7px}.product-image-placeholder{min-height:160px;display:flex;align-items:center;justify-content:center;padding:15px;background:#17191b;color:#aaa;text-align:center}.product-card{padding:14px;border:1px solid #393b3e;border-radius:9px;background:#151719;color:#ddd}.product-card h3{margin:12px 0 8px;color:#fff}.product-card p{color:#bbb;font-size:13px;line-height:1.5}.product-card>span{display:inline-block;margin-top:12px;color:#ff8b37;font-size:11px;font-weight:800;text-transform:uppercase}.product-card h4{color:#ff8b37}.product-btn{display:inline-flex;padding:11px 14px;border-radius:5px;background:#b90d23;color:#fff;text-decoration:none;font-size:11px;font-weight:900}
+.main-footer{padding:42px 6% 18px;background:#070809;border-top:1px solid rgba(237,20,43,.45);color:#ddd}.footer-container{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:30px;padding-bottom:28px}.footer-column{display:flex;flex-direction:column;align-items:flex-start;gap:10px}.footer-column h2{margin:0;color:#fff;font-size:27px;font-style:italic}.footer-column h2 span{color:var(--vx-red)}.footer-column h3{margin:5px 0;color:#fff;font-size:12px;letter-spacing:1px}.footer-column p{margin:0;color:#aaa;font-size:12px;line-height:1.7}.footer-column a{color:#bbb;text-decoration:none;font-size:12px}.footer-column a:hover{color:#ff5260}.footer-tagline{color:#ff4656!important;font-weight:900;letter-spacing:1px}.footer-contact-btn{margin-top:5px;padding:10px 14px;border:1px solid var(--vx-red);border-radius:5px;color:#ff5260!important;font-weight:900}.footer-bottom{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:16px;border-top:1px solid #292b2d;color:#888;font-size:11px}
+@media(max-width:1000px){.vehicle-hero{background-position:60% center}.vehicle-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.footer-container{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.vehicle-page header{align-items:flex-start;flex-direction:column;padding:17px 5%}.vehicle-page header nav{gap:12px 17px}.vehicle-hero{min-height:auto;padding:48px 5% 42px;background-image:linear-gradient(90deg,rgba(8,9,11,.97),rgba(8,9,11,.78)),linear-gradient(0deg,#08090b 0%,transparent 40%),url('voltix-inferno-front.jpg');background-position:58% center}.vehicle-hero h2{font-size:clamp(36px,10vw,54px)}.vehicle-hero-intro{font-size:14px}.vin-finder form{grid-template-columns:1fr}.vin-finder button{width:100%}.vehicle-finder-controls{grid-template-columns:1fr}.vehicle-finder button{width:100%}.vehicle-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.vehicle-card img,.featured-image-placeholder{height:105px}.vehicle-card h3{font-size:12px}.footer-container{grid-template-columns:1fr;gap:23px}.featured-vehicles{padding:30px 5% 40px}}
+
+
+/* PREMIUM LAYOUT REFINEMENT — keep the Voltix Inferno clear on the right */
+.vehicle-page header{min-height:78px;padding:17px clamp(20px,6vw,90px);}
+.vehicle-page header nav a{padding:9px 0;transition:color .2s ease,border-color .2s ease;}
+.vehicle-page header nav a.active{border-bottom:2px solid var(--vx-orange);}
+.vehicle-hero{
+  min-height:790px;
+  padding:clamp(48px,6vw,82px) clamp(20px,6vw,90px) 58px;
+  background-position: center right;
+  background-size:cover;
+  background-image:
+    linear-gradient(90deg,rgba(7,8,10,.99) 0%,rgba(7,8,10,.96) 29%,rgba(7,8,10,.82) 45%,rgba(7,8,10,.30) 66%,rgba(7,8,10,.04) 100%),
+    linear-gradient(0deg,#08090b 0%,rgba(8,9,11,.12) 27%,transparent 58%),
+    url('voltix-inferno-front.jpg');
+}
+.vehicle-hero-content{width:min(100%,660px);}
+.vehicle-hero h2{max-width:620px;font-size:clamp(39px,5vw,66px);line-height:1.02;letter-spacing:-1.8px;text-shadow:0 3px 24px rgba(0,0,0,.35);}
+.vehicle-hero-intro{max-width:490px;margin-bottom:25px;color:#d0d0d0;}
+.vin-finder{width:min(100%,575px);margin:0 0 22px;padding:20px 21px 17px;border:1px solid rgba(255,255,255,.13);border-left:3px solid var(--vx-orange);border-radius:10px;background:linear-gradient(135deg,rgba(18,20,23,.94),rgba(10,11,13,.82));box-shadow:0 16px 42px rgba(0,0,0,.22);backdrop-filter:blur(8px);}
+.vin-finder h3{font-size:16px;letter-spacing:.5px;}
+.vin-finder>p{max-width:500px;color:#bcbcbc;}
+.vin-finder input,.vin-finder textarea,.vehicle-finder select{border-color:rgba(255,255,255,.2);background:rgba(8,10,12,.92);}
+.vin-finder button,.vehicle-finder button,.vin-results button{background:linear-gradient(110deg,#ff6a16,#e51b2b);border-color:#ff6a16;box-shadow:0 7px 20px rgba(237,52,25,.18);}
+.hero-divider{width:min(100%,575px);margin:17px 0;color:#ff9a56;}
+.finder-heading{font-size:22px;}
+.finder-description{max-width:560px;color:#c4c4c4;}
+.vehicle-finder{width:min(100%,660px);padding:16px;border:1px solid rgba(255,255,255,.13);border-radius:10px;background:rgba(15,17,19,.84);box-shadow:0 12px 35px rgba(0,0,0,.2);backdrop-filter:blur(8px);}
+.vehicle-finder-controls{grid-template-columns:repeat(3,minmax(0,1fr));}
+.vehicle-finder button{grid-column:1/-1;width:100%;}
+.vehicle-finder #finderMessage{color:#ffad76;}
+.featured-vehicles{padding:55px clamp(20px,6vw,90px) 65px;}
+.featured-vehicles h2{font-size:clamp(22px,3vw,30px);letter-spacing:.5px;}
+.vehicle-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;}
+.vehicle-card{padding:11px;border-radius:11px;}
+.vehicle-card img,.featured-image-placeholder{height:145px;}
+.vehicle-card img{transition:transform .25s ease;}
+.vehicle-card:hover img{transform:scale(1.035);}
+@media(max-width:1050px){
+ .vehicle-hero{min-height:760px;background-position:63% center;background-image:linear-gradient(90deg,rgba(7,8,10,.99) 0%,rgba(7,8,10,.95) 38%,rgba(7,8,10,.70) 62%,rgba(7,8,10,.24) 100%),linear-gradient(0deg,#08090b 0%,transparent 35%),url('voltix-inferno-front.jpg');}
+ .vehicle-hero-content{width:min(100%,620px);}
+ .vehicle-grid{grid-template-columns:repeat(3,minmax(0,1fr));}
+}
+@media(max-width:700px){
+ .vehicle-page header{align-items:flex-start;flex-direction:column;padding:16px 5%;}
+ .vehicle-page header nav{gap:10px 16px;}
+ .vehicle-hero{min-height:0;padding:45px 5% 40px;background-position:65% top;background-size:auto 420px;background-repeat:no-repeat;background-image:linear-gradient(90deg,rgba(7,8,10,.97),rgba(7,8,10,.78)),linear-gradient(180deg,rgba(7,8,10,.12) 0%,#08090b 390px),url('voltix-inferno-front.jpg');}
+ .vehicle-hero-content{width:100%;}
+ .vehicle-hero h2{font-size:clamp(35px,10vw,48px);}
+ .vin-finder{padding:17px 14px;}
+ .vin-finder form{grid-template-columns:1fr;}
+ .vin-finder button{width:100%;}
+ .vehicle-finder{padding:13px;}
+ .vehicle-finder-controls{grid-template-columns:1fr;}
+ .vehicle-finder button{grid-column:auto;width:100%;}
+ .vehicle-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+ .vehicle-card img,.featured-image-placeholder{height:105px;}
+ .featured-vehicles{padding:35px 5% 42px;}
+ .footer-container{grid-template-columns:1fr;gap:22px;}
+}
+
+.vehicle-hero::before {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    top: 0;
+    right: 0;
+    width: 57%;
+    height: 100%;
+    background-image:
+        linear-gradient(
+            90deg,
+            #08090b 0%,
+            rgba(8, 9, 11, 0.35) 25%,
+            transparent 65%
+        ),
+        url("voltix-inferno-front.jpg");
+    background-size: auto, contain;
+    background-position: center, center;
+    background-repeat: no-repeat;
+}
+
+
+</style>
+</head>
+<body class="vehicle-page">
+<header>
+  <h1>AUTOV<span>EX.</span></h1>
+  <nav>
+    <a href="index.html">HOME</a><a href="marketplace.html">MARKETPLACE</a><a href="vehicles.html" class="active">VEHICLES</a><a href="about.html">ABOUT US</a><a href="contact.html">CONTACT</a>
+  </nav>
+</header>
+<main>
+<section class="vehicle-hero">
+  <div class="vehicle-hero-content">
+    <p class="vehicle-eyebrow">AUTOVEX VEHICLE DISCOVERY</p>
+    <h2>FIND THE RIGHT PARTS<br>FOR <span>YOUR VEHICLE.</span></h2>
+    <p class="vehicle-hero-intro">Enter your VIN or choose your vehicle to discover compatible automotive spare parts.</p>
+    <div class="vin-finder">
+      <span class="vin-label">SMART VEHICLE IDENTIFICATION</span>
+      <h3>CHECK BY VIN / CHASSIS</h3>
+      <p>Enter your vehicle identification number or chassis number and let our team help identify suitable parts.</p>
+      <form id="vinEnquiryForm">
+        <input type="text" id="vinNumber" placeholder="Enter VIN or Chassis Number" minlength="5" maxlength="30" required>
+        <button type="submit">CHECK VEHICLE →</button>
+        <textarea id="vinNotes" placeholder="Additional information (optional)" rows="2"></textarea>
+      </form>
+      <div id="vinResults" class="vin-results" aria-live="polite"></div>
+      <p class="vin-note">Vehicle details are reviewed before compatibility is confirmed.</p>
+    </div>
+    <div class="hero-divider">OR</div>
+    <h3 class="finder-heading">Find Parts For Your Vehicle</h3>
+    <p class="finder-description">Select your vehicle brand, model and year to find verified compatible parts.</p>
+    <div class="vehicle-finder">
+      <div class="vehicle-finder-controls">
+        <select id="vehicle-brand"><option value="">Select Brand</option><option value="Toyota">Toyota</option><option value="BMW">BMW</option><option value="Mercedes-Benz">Mercedes-Benz</option><option value="Audi">Audi</option><option value="Volkswagen">Volkswagen</option><option value="Nissan">Nissan</option><option value="Honda">Honda</option><option value="Hyundai">Hyundai</option><option value="Kia">Kia</option><option value="Ford">Ford</option><option value="Land Rover">Land Rover</option><option value="Lexus">Lexus</option><option value="Mitsubishi">Mitsubishi</option><option value="Jeep">Jeep</option><option value="Volvo">Volvo</option></select>
+        <select id="vehicle-model"><option value="">Select Model</option></select>
+        <select id="vehicle-year"><option value="">Select Year</option></select>
+        <button type="button" id="find-parts-btn">FIND PARTS →</button>
+      </div>
+      <p id="finderMessage" aria-live="polite"></p>
+      <div id="compatibleParts" class="products"></div>
+    </div>
+  </div>
+</section>
+<section class="featured-vehicles">
+  <h2>FEATURED VEHICLES</h2>
+  <div class="vehicle-grid">
+    <div class="vehicle-card"><img src="toyota-corolla.png.png" alt="Toyota Corolla"><h3>Toyota Corolla</h3><p>2020 - 2025</p></div>
+    <div class="vehicle-card"><img src="bmw-3-series.png" alt="BMW 3 Series"><h3>BMW 3 Series</h3><p>2019 - 2025</p></div>
+    <div class="vehicle-card"><img src="AUTOVEX Mercedes-Benz C-Class Showcase.png" alt="Mercedes-Benz C-Class"><h3>Mercedes-Benz C-Class</h3><p>2020 - 2025</p></div>
+    <div class="vehicle-card"><img src="AUTOVEX Audi A4_ Progress in Motion.png" alt="Audi A4"><h3>Audi A4</h3><p>2020 - 2025</p></div>
+    <div class="vehicle-card"><img src="Futuristic Volkswagen Golf Showcase Card.png" alt="Volkswagen Golf"><h3>Volkswagen Golf</h3><p>2020 - 2025</p></div>
+    <div class="vehicle-card"><img src="Nissan Altima Neon Showcase.png" alt="Nissan Altima"><h3>Nissan Altima</h3><p>2020 - 2025</p></div>
+    <div class="vehicle-card"><img src="Honda Civic Neon Top Pick.png" alt="Honda Civic"><h3>Honda Civic</h3><p>2020 - 2025</p></div>
+    <div class="vehicle-card"><img src="Hyundai Tucson Top Pick Ad.png" alt="Hyundai Tucson"><h3>Hyundai Tucson</h3><p>2020 - 2025</p></div>
+    <div class="vehicle-card"><img src="Futuristic Kia Sportage Neon Showcase.png" alt="Kia Sportage"><h3>Kia Sportage</h3><p>2020 - 2025</p></div>
+    <div class="vehicle-card"><img src="AUTOVEX Mustang_ Drive the Legend (1).png" alt="Ford Mustang"><h3>Ford Mustang</h3><p>2020 - 2025</p></div>
+    <div class="vehicle-card"><img src="AUTOVEX Range Rover_ Luxury in Motion.png" alt="Range Rover"><h3>Range Rover</h3><p>2020 - 2025</p></div>
+    <div class="vehicle-card"><img src="Lexus RX Neon Excellence.png" alt="Lexus RX"><h3>Lexus RX</h3><p>2020 - 2025</p></div>
+    <div class="vehicle-card"><img src="Mitsubishi Outlander Neon Drive.png" alt="Mitsubishi Outlander"><h3>Mitsubishi Outlander</h3><p>2020 - 2025</p></div>
+    <div class="vehicle-card"><img src="AUTOVEX Jeep Wrangler Top Pick.png" alt="Jeep Wrangler"><h3>Jeep Wrangler</h3><p>2020 - 2025</p></div>
+    <div class="vehicle-card"><img src="AUTOVEX Volvo XC60 Luxury Showcase.png" alt="Volvo XC60"><h3>Volvo XC60</h3><p>2020 - 2025</p></div>
+  </div>
+</section>
+</main>
+<footer class="main-footer">
+  <div class="footer-container">
+    <div class="footer-column footer-brand"><h2>AUTOV<span>EX.</span></h2><p class="footer-tagline">EVERY PART. EVERY DRIVE.</p><p>Your destination for automotive spare parts. Discover components and keep every journey moving.</p></div>
+    <div class="footer-column"><h3>QUICK LINKS</h3><a href="index.html">Home</a><a href="marketplace.html">Marketplace</a><a href="vehicles.html">Vehicles</a><a href="about.html">About Us</a><a href="contact.html">Contact</a></div>
+    <div class="footer-column"><h3>EXPLORE AUTOVEX</h3><a href="marketplace.html">All Spare Parts</a><a href="vehicles.html">Vehicle Discovery</a><a href="contact.html">Customer Support</a></div>
+    <div class="footer-column"><h3>GET IN TOUCH</h3><p>Have questions about our products or services?</p><a href="contact.html" class="footer-contact-btn">CONTACT US →</a></div>
+  </div>
+  <div class="footer-bottom"><p>© 2026 AUTOVEX. All Rights Reserved.</p><p>Every Part. Every Drive.</p></div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+<script>
+// AUTOVEX VEHICLE FINDER — existing Supabase and VIN functionality retained
+const whatsappNumber="971566479272";
+const brandSelect=document.getElementById("vehicle-brand"),modelSelect=document.getElementById("vehicle-model"),yearSelect=document.getElementById("vehicle-year"),findPartsButton=document.getElementById("find-parts-btn"),finderMessage=document.getElementById("finderMessage"),compatibleParts=document.getElementById("compatibleParts");
+const vehicleModels={toyota:["Corolla","Camry","Land Cruiser","Hilux","RAV4","Prado","Fortuner","Yaris","Vios"],bmw:["3-Series","5-Series","7-Series","X3","X5","X6","X7"],mercedesbenz:["C-Class","E-Class","S-Class","G-Class","GLE","GLC","GLS"],audi:["A3","A4","A6","A8","Q3","Q5","Q7"],volkswagen:["Golf","Passat","Tiguan","Touareg","Polo"],nissan:["Patrol","X-Trail","Navara","Qashqai","Altima"],honda:["Civic","Accord","CR-V","Fit"],hyundai:["Tucson","Santa Fe","Elantra","Accent"],kia:["Sportage","Sorento","Rio","Cerato"],ford:["Ranger","Everest","Explorer","Focus","Mustang"],landrover:["Range Rover","Range Rover Sport","Discovery","Defender"],lexus:["RX","LX","ES","IS"],mitsubishi:["Pajero","Outlander","L200","ASX"],jeep:["Wrangler","Grand Cherokee","Compass"],volvo:["XC60","XC90","S60","S90"]};
+function normalizeVehicleName(value){return String(value||"").toLowerCase().replace(/[^a-z0-9]/g,"");}
+for(let year=2026;year>=2000;year--){const option=document.createElement("option");option.value=String(year);option.textContent=String(year);yearSelect.appendChild(option);}
+brandSelect.addEventListener("change",function(){const key=normalizeVehicleName(this.value);modelSelect.replaceChildren();const def=document.createElement("option");def.value="";def.textContent="Select Model";modelSelect.appendChild(def);(vehicleModels[key]||[]).forEach(model=>{const option=document.createElement("option");option.value=model;option.textContent=model;modelSelect.appendChild(option);});compatibleParts.replaceChildren();finderMessage.textContent="";});
+function createCompatiblePartCard(part){const card=document.createElement("div");card.className="product-card";if(part.image_url&&part.image_url.trim()){const image=document.createElement("img");image.className="compatible-product-image";image.src=part.image_url.trim();image.alt=part.name||"Automotive spare part";image.loading="eager";image.onerror=function(){const placeholder=document.createElement("div");placeholder.className="product-image-placeholder";placeholder.textContent="Product image unavailable";image.replaceWith(placeholder);};card.appendChild(image);}else{const placeholder=document.createElement("div");placeholder.className="product-image-placeholder";placeholder.textContent="No product image available";card.appendChild(placeholder);}const category=document.createElement("span");category.textContent=part.category||"AUTOMOTIVE SPARE PART";const name=document.createElement("h3");name.textContent=part.name||"Automotive Part";const description=document.createElement("p");description.textContent=part.description||"Contact AUTOVEX for more information.";const condition=document.createElement("p");condition.textContent="Condition: "+(part.condition||"Not specified");const manufacturer=document.createElement("p");manufacturer.textContent="Manufacturer: "+(part.manufacturer||"Not specified");const partNumber=document.createElement("p");partNumber.textContent="Part Number: "+(part.part_number||"Not provided");const vehicle=document.createElement("p");vehicle.textContent="Compatible vehicle: "+part.vehicle_brand+" "+part.vehicle_model+" "+part.vehicle_year;const verified=document.createElement("p");verified.textContent="Compatibility: Verified";const price=document.createElement("h4");price.textContent="ASK FOR PRICE";const enquiry=document.createElement("a");enquiry.className="product-btn";enquiry.textContent="ENQUIRE ON WHATSAPP";const message="Hello AUTOVEX, I found this part using the Vehicle Finder.\n\nProduct: "+(part.name||"Automotive Part")+"\nVehicle: "+part.vehicle_brand+" "+part.vehicle_model+" "+part.vehicle_year+"\nCondition: "+(part.condition||"Not specified")+"\nPart Number: "+(part.part_number||"Not provided")+"\n\nPlease confirm current price and availability.";enquiry.href="https://wa.me/"+whatsappNumber+"?text="+encodeURIComponent(message);enquiry.target="_blank";enquiry.rel="noopener noreferrer";card.append(category,name,description,condition,manufacturer,partNumber,vehicle,verified,price,enquiry);return card;}
+findPartsButton.addEventListener("click",async function(){const brand=brandSelect.value,model=modelSelect.value,year=yearSelect.value;compatibleParts.replaceChildren();if(!brand||!model||!year){finderMessage.textContent="Please select your vehicle brand, model and year.";return;}if(typeof supabaseClient==="undefined"){finderMessage.textContent="The AUTOVEX database connection is unavailable. Please refresh the page.";return;}findPartsButton.disabled=true;findPartsButton.textContent="SEARCHING...";finderMessage.textContent="Searching verified AUTOVEX inventory...";try{const {data:parts,error}=await supabaseClient.from("parts").select("id,name,description,category,condition,manufacturer,part_number,image_url,vehicle_brand,vehicle_model,vehicle_year,compatibility_verified").eq("product_status","ACTIVE").eq("is_available",true).eq("compatibility_verified",true).order("created_at",{ascending:false});if(error)throw error;const matches=(parts||[]).filter(part=>normalizeVehicleName(part.vehicle_brand)===normalizeVehicleName(brand)&&normalizeVehicleName(part.vehicle_model)===normalizeVehicleName(model)&&String(part.vehicle_year).trim()===year);if(!matches.length){finderMessage.textContent="No verified compatible parts are currently available for this vehicle. Please contact AUTOVEX for assistance.";return;}finderMessage.textContent=matches.length+" verified compatible part(s) found.";matches.forEach(part=>compatibleParts.appendChild(createCompatiblePartCard(part)));}catch(error){console.error("AUTOVEX Vehicle Finder:",error);finderMessage.textContent="Could not search inventory: "+error.message;}finally{findPartsButton.disabled=false;findPartsButton.textContent="FIND PARTS →";}});
+const vinForm=document.getElementById("vinEnquiryForm"),vinResults=document.getElementById("vinResults");
+function sendToWhatsApp(message){window.open("https://wa.me/"+whatsappNumber+"?text="+encodeURIComponent(message),"_blank");}
+function displayVehicleResults(title,details,message){vinResults.replaceChildren();const heading=document.createElement("h3");heading.textContent=title;vinResults.appendChild(heading);details.forEach(item=>{const p=document.createElement("p");p.textContent=item;vinResults.appendChild(p);});const button=document.createElement("button");button.type="button";button.textContent="SEND TO WHATSAPP";button.addEventListener("click",()=>sendToWhatsApp(message));vinResults.appendChild(button);}
+vinForm.addEventListener("submit",async function(event){event.preventDefault();const vin=document.getElementById("vinNumber").value.trim().toUpperCase(),notes=document.getElementById("vinNotes").value.trim();vinResults.replaceChildren();if(!/^[A-Z0-9-]{5,30}$/.test(vin)){vinResults.textContent="Please enter a valid VIN or chassis number.";return;}if(vin==="UP10044470"){const details=["Chassis Number: UP10044470","Make: Toyota","Model: Vios","Model Year: 2004","Identification Status: Awaiting Verification"];const message="AUTOVEX VEHICLE IDENTIFICATION REQUEST\n\nChassis Number: UP10044470\nMake: Toyota\nModel: Vios\nYear: 2004\nStatus: Awaiting Verification\nAdditional Information: "+(notes||"Not provided")+"\n\nPlease verify the vehicle and compatible spare parts.";displayVehicleResults("VEHICLE REFERENCE FOUND",details,message);return;}if(vin.length!==17){const details=["Chassis Number: "+vin,"Identification Status: Manual Verification Required"];const message="AUTOVEX CHASSIS IDENTIFICATION REQUEST\n\nChassis Number: "+vin+"\nAdditional Information: "+(notes||"Not provided")+"\n\nPlease help identify this vehicle and its compatible parts.";displayVehicleResults("MANUAL IDENTIFICATION REQUIRED",details,message);return;}if(!/^[A-HJ-NPR-Z0-9]{17}$/.test(vin)){vinResults.textContent="This VIN contains invalid characters. Please check it.";return;}vinResults.textContent="Identifying vehicle... Please wait.";try{const url="https://vpic.nhtsa.dot.gov/api/vehicles/DecodeVinValuesExtended/"+encodeURIComponent(vin)+"?format=json";const response=await fetch(url);if(!response.ok)throw new Error("Vehicle decoder unavailable.");const data=await response.json(),vehicle=data.Results?.[0];if(!vehicle)throw new Error("No vehicle information found.");const details={Make:vehicle.Make,Model:vehicle.Model,"Model Year":vehicle.ModelYear,Manufacturer:vehicle.Manufacturer,"Vehicle Type":vehicle.VehicleType,"Body Class":vehicle.BodyClass,"Engine Model":vehicle.EngineModel,"Engine Size":vehicle.DisplacementL,"Fuel Type":vehicle.FuelTypePrimary};const available=Object.entries(details).filter(entry=>entry[1]&&String(entry[1]).trim()!=="");if(!available.length)throw new Error("Vehicle could not be identified.");const lines=available.map(entry=>entry[0]+": "+entry[1]);lines.push("Compatibility Status: Not yet verified");const message="AUTOVEX VIN IDENTIFICATION REQUEST\n\nVIN: "+vin+"\n\n"+lines.join("\n")+"\n\nAdditional Information: "+(notes||"Not provided")+"\n\nPlease verify compatible spare parts.";displayVehicleResults("VEHICLE INFORMATION",lines,message);}catch(error){const details=["VIN: "+vin,"Automatic identification was unsuccessful.","Manual verification is required."];const message="AUTOVEX VIN IDENTIFICATION REQUEST\n\nVIN: "+vin+"\nAdditional Information: "+(notes||"Not provided")+"\n\nPlease help identify this vehicle.";displayVehicleResults("IDENTIFICATION UNAVAILABLE",details,message);}});
+</script>
+
+<!-- AUTOVEX SHARED LANGUAGE SYSTEM -->
+<script src="translations.js"></script>
+
+<!-- AUTOVEX VEHICLE PAGE TRANSLATIONS -->
+<script src="vehicle-translations.js"></script>
+
+</body>
+</html>

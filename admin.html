@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AUTOVEX | Admin Panel</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <h1>AUTOVEX</h1>
+    <nav>
+        <a href="index.html">HOME</a>
+        <a href="marketplace.html">MARKETPLACE</a>
+        <a href="vehicles.html">VEHICLES</a>
+        <a href="about.html">ABOUT US</a>
+        <a href="contact.html">CONTACT</a>
+    </nav>
+</header>
+
+<main class="admin-container">
+
+    <section class="admin-heading">
+        <span>AUTOVEX MANAGEMENT</span>
+        <h2>ADMIN PANEL</h2>
+        <p>Manage automotive spare parts and vehicle compatibility.</p>
+    </section>
+
+    <section class="admin-form-section">
+
+        <h2>ADD A SPARE PART</h2>
+
+        <form id="adminPartForm">
+
+            <label for="partName">Part Name</label>
+            <input type="text" id="partName" required>
+
+            <label for="partDescription">Description</label>
+            <textarea id="partDescription" required></textarea>
+
+            <label for="partCondition">Product Condition</label>
+            <select id="partCondition" required>
+                <option value="">Select Condition</option>
+                <option value="NEW">NEW</option>
+                <option value="USED">USED</option>
+                <option value="REFURBISHED">REFURBISHED</option>
+            </select>
+
+            <label for="partManufacturer">Manufacturer / Brand</label>
+            <input type="text" id="partManufacturer" placeholder="e.g. Toyota, Bosch">
+
+            <label for="partNumber">Part Number</label>
+            <input type="text" id="partNumber" placeholder="Enter part number if available">
+
+            <label for="partAuthenticity">Authenticity Status</label>
+            <select id="partAuthenticity">
+                <option value="NOT VERIFIED">NOT VERIFIED</option>
+                <option value="VERIFIED GENUINE">VERIFIED GENUINE</option>
+            </select>
+
+            <label for="partImage">Image Path (Optional)</label>
+            <input type="text" id="partImage" placeholder="images/example.jpg">
+
+            <label for="partImageFile">Upload Actual Product Photo</label>
+            <input type="file" id="partImageFile" accept="image/*">
+
+            <div id="imagePreviewContainer" style="margin: 15px 0; display: none;">
+                <p>IMAGE PREVIEW</p>
+                <img
+                    id="partImagePreview"
+                    src=""
+                    alt="Spare part preview"
+                    style="width: 220px; max-width: 100%; height: 150px; object-fit: contain; background: #111; border: 1px solid #444; border-radius: 8px; padding: 8px;"
+                >
+                <p id="imagePreviewMessage"></p>
+            </div>
+
+            <h3>VEHICLE COMPATIBILITY</h3>
+
+            <p>
+                Vehicle details are optional. Leave them blank if compatibility
+                has not yet been confirmed.
+            </p>
+
+            <label for="adminBrand">Vehicle Brand (Optional)</label>
+            <select id="adminBrand">
+                <option value="">Not specified</option>
+                <option>Toyota</option>
+                <option>BMW</option>
+                <option>Mercedes-Benz</option>
+                <option>Audi</option>
+                <option>Volkswagen</option>
+                <option>Nissan</option>
+                <option>Honda</option>
+                <option>Hyundai</option>
+                <option>Kia</option>
+                <option>Ford</option>
+                <option>Land Rover</option>
+                <option>Lexus</option>
+                <option>Mitsubishi</option>
+                <option>Jeep</option>
+                <option>Volvo</option>
+            </select>
+
+            <label for="adminModel">Vehicle Model (Optional)</label>
+            <input
+                type="text"
+                id="adminModel"
+                placeholder="e.g. Corolla"
+            >
+
+            <label for="adminYear">Vehicle Year (Optional)</label>
+            <input
+                type="number"
+                id="adminYear"
+                min="1900"
+                max="2100"
+                placeholder="e.g. 2025"
+            >
+
+            <label class="verification-label">
+                <input type="checkbox" id="fitmentVerified">
+                Compatibility checked against reliable documentation
+            </label>
+
+            <p class="admin-warning">
+                Only mark compatibility verified after checking reliable fitment documentation.
+            </p>
+
+            <button type="submit">ADD PART</button>
+
+            <p id="adminMessage"></p>
+
+        </form>
+
+    </section>
+
+    <section id="savedPartsList" class="admin-form-section">
+        <h2>SAVED PARTS</h2>
+        <p>Loading saved parts...</p>
+    </section>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+<script src="admin.js"></script>
+
+</body>
+</html>

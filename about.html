@@ -1,0 +1,447 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Discover the story, mission and vision behind AUTOVEX, your destination for automotive spare parts.">
+    <title>AUTOVEX | About Us</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .about-page {
+            background: #f4efe7;
+            color: #29231f;
+        }
+
+        .about-hero {
+            min-height: 620px;
+            padding: 100px 8%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background:
+                linear-gradient(90deg, rgba(28,20,18,.82), rgba(28,20,18,.15)),
+                url("autovex-g-wagon.png") center center / 100% 100% no-repeat;
+            color: #fff;
+        }
+
+        .about-hero .eyebrow {
+            color: #d8a69a;
+            letter-spacing: 4px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 22px;
+        }
+
+        .about-hero h1 {
+            font-size: clamp(42px, 7vw, 76px);
+            line-height: 1.05;
+            max-width: 750px;
+            margin-bottom: 20px;
+        }
+
+        .about-hero h1 span {
+            color: #c27a70;
+        }
+
+        .about-hero p {
+            font-size: 16px;
+            letter-spacing: 2px;
+            color: #e6ddd5;
+        }
+
+        .about-container {
+            width: min(1150px, 88%);
+            margin: auto;
+            padding: 90px 0;
+        }
+
+        .about-intro {
+            max-width: 850px;
+            margin-bottom: 85px;
+        }
+
+        .about-label {
+            color: #8b3938;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 3px;
+            margin-bottom: 18px;
+        }
+
+        .about-intro h2 {
+            font-size: clamp(32px, 5vw, 48px);
+            line-height: 1.15;
+            margin-bottom: 25px;
+            color: #302522;
+        }
+
+        .about-intro h2 span {
+            color: #873d3b;
+        }
+
+        .about-intro p,
+        .about-card p,
+        .founder-copy p,
+        .commitment p {
+            color: #6e625a;
+            font-size: 16px;
+            line-height: 1.9;
+        }
+
+        .about-divider {
+            height: 1px;
+            background: #d9cec2;
+            margin: 65px 0;
+        }
+
+        .about-pillars {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .about-card {
+            background: #fffaf4;
+            padding: 35px 28px;
+            border: 1px solid #e8ddd1;
+            border-radius: 5px;
+            transition: transform .25s ease, box-shadow .25s ease;
+        }
+
+        .about-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 15px 35px rgba(52, 35, 28, .09);
+        }
+
+        .about-card .number {
+            display: block;
+            color: #9b514a;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin-bottom: 25px;
+        }
+
+        .about-card h3 {
+            font-size: 23px;
+            margin-bottom: 15px;
+            color: #302522;
+        }
+
+        .founder-section {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 55px;
+            align-items: center;
+            background: #302522;
+            color: white;
+            padding: 55px;
+            border-radius: 5px;
+        }
+
+        .founder-visual {
+            min-height: 340px;
+            background:
+                linear-gradient(rgba(39, 26, 23, .2), rgba(39, 26, 23, .55)),
+                url("autovex-showcase.jpg") center / cover no-repeat;
+            border-radius: 3px;
+        }
+
+        .founder-copy .about-label {
+            color: #d99a8d;
+        }
+
+        .founder-copy h2 {
+            font-size: clamp(28px, 4vw, 40px);
+            line-height: 1.15;
+            margin-bottom: 12px;
+            color: #fff;
+        }
+
+        .founder-copy h3 {
+            color: #d99a8d;
+            font-size: 14px;
+            letter-spacing: 2px;
+            margin-bottom: 25px;
+        }
+
+        .founder-copy p {
+            color: #d2c5bb;
+            margin-bottom: 17px;
+        }
+
+        .commitment {
+            text-align: center;
+            max-width: 780px;
+            margin: 85px auto 0;
+        }
+
+        .commitment h2 {
+            font-size: clamp(30px, 5vw, 45px);
+            margin-bottom: 20px;
+            color: #302522;
+        }
+
+        .commitment h2 span {
+            color: #873d3b;
+        }
+
+        .commitment .signature {
+            color: #873d3b;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 3px;
+            margin-top: 25px;
+        }
+
+        @media (max-width: 800px) {
+            .about-pillars {
+                grid-template-columns: 1fr;
+            }
+
+            .founder-section {
+                grid-template-columns: 1fr;
+                padding: 28px;
+                gap: 30px;
+            }
+
+            .founder-visual {
+                min-height: 260px;
+            }
+
+            .about-container {
+                padding: 65px 0;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .about-hero {
+                min-height: 310px;
+                padding: 75px 7%;
+            }
+
+            .about-hero p {
+                font-size: 12px;
+            }
+
+            .about-card {
+                padding: 28px 23px;
+            }
+        }
+
+        /* FOUNDER NAME — PREMIUM COLOR DESIGN */
+
+        .founder-copy h2 {
+            background: linear-gradient(
+                90deg,
+                #f2c6a0,
+                #d99a8d,
+                #f5dfbd
+            );
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        /* FOUNDER & OWNER — ORANGE */
+
+        .founder-copy h3 {
+            color: #ff9638 !important;
+            font-weight: 800;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        /* FOUNDER DESCRIPTION — WINE RED */
+
+        .founder-copy p:not(.about-label) {
+            color: #b45b62 !important;
+        }
+    </style>
+</head>
+
+<body class="about-page">
+
+<header>
+    <h1>AUTOVEX</h1>
+    <nav>
+        <a href="index.html">HOME</a>
+        <a href="marketplace.html">MARKETPLACE</a>
+        <a href="vehicles.html">VEHICLES</a>
+        <a href="about.html">ABOUT US</a>
+        <a href="contact.html">CONTACT</a>
+    </nav>
+</header>
+
+<section class="about-hero">
+    <p class="eyebrow">OUR STORY • OUR PURPOSE • OUR DRIVE</p>
+    <h1>BUILT AROUND<br><span>EVERY JOURNEY.</span></h1>
+    <p>EVERY PART. EVERY DRIVE.</p>
+</section>
+
+<main class="about-container">
+
+    <section class="about-intro">
+        <p class="about-label">01 / WHO WE ARE</p>
+
+        <h2>More than parts.<br><span>It's about keeping you moving.</span></h2>
+
+        <p>
+            AUTOVEX is an automotive spare parts platform focused on
+            connecting customers with components for their vehicles.
+            We believe finding the right part should be a straightforward
+            and dependable experience.
+        </p>
+
+        <p>
+            Through technology, accessibility and a commitment to
+            customer service, we aim to make automotive parts discovery
+            easier for customers across different markets.
+        </p>
+    </section>
+
+    <div class="about-divider"></div>
+
+    <section>
+        <p class="about-label">02 / WHAT DRIVES US</p>
+
+        <div class="about-pillars">
+
+            <article class="about-card">
+                <span class="number">01 — MISSION</span>
+                <h3>Our Mission</h3>
+                <p>
+                    To simplify the search for automotive spare parts
+                    through accessibility, reliable information and
+                    customer-focused service.
+                </p>
+            </article>
+
+            <article class="about-card">
+                <span class="number">02 — VISION</span>
+                <h3>Our Vision</h3>
+                <p>
+                    To grow AUTOVEX into a recognised international
+                    automotive spare parts brand built on trust,
+                    innovation and consistency.
+                </p>
+            </article>
+
+            <article class="about-card">
+                <span class="number">03 — VALUES</span>
+                <h3>Our Values</h3>
+                <p>
+                    Quality, transparency, dedication and innovation
+                    guide how we build our platform and serve our
+                    customers.
+                </p>
+            </article>
+
+        </div>
+    </section>
+
+    <div class="about-divider"></div>
+
+    <section>
+        <p class="about-label">03 / THE PEOPLE BEHIND AUTOVEX</p>
+
+        <div class="founder-section">
+
+            <div class="founder-visual"></div>
+
+            <div class="founder-copy">
+                <p class="about-label">THE PERSON BEHIND THE VISION</p>
+
+                <h2>TWAHIRWA ISHIMWE Chrétien</h2>
+
+                <h3>FOUNDER &amp; OWNER</h3>
+
+                <p>
+                    AUTOVEX was founded with the ambition of creating
+                    a modern and accessible destination for automotive
+                    spare parts.
+                </p>
+
+                <p>
+                    Combining an interest in technology with a passion
+                    for the automotive industry, the founder is focused
+                    on developing a digital platform that makes it
+                    easier for customers to discover vehicle components.
+                </p>
+
+                <p>
+                    The journey is driven by dedication, continuous
+                    learning and a vision for long-term growth.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="commitment">
+        <p class="about-label">04 / OUR PROMISE</p>
+
+        <h2>Every part has a purpose.<br><span>Every drive has a story.</span></h2>
+
+        <p>
+            We aim to build an experience customers can rely on when
+            discovering automotive spare parts. Our journey is only
+            beginning, and we're committed to making every step count.
+        </p>
+
+        <p class="signature">AUTOVEX — EVERY PART. EVERY DRIVE.</p>
+    </section>
+
+</main>
+
+<footer class="main-footer">
+
+    <div class="footer-container">
+
+        <div class="footer-column footer-brand">
+            <h2>AUTOVEX<span>.</span></h2>
+            <p class="footer-tagline">EVERY PART. EVERY DRIVE.</p>
+            <p>Your destination for automotive spare parts. Discover components and keep every journey moving.</p>
+        </div>
+
+        <div class="footer-column">
+            <h3>QUICK LINKS</h3>
+            <a href="index.html">Home</a>
+            <a href="marketplace.html">Marketplace</a>
+            <a href="vehicles.html">Vehicles</a>
+            <a href="about.html">About Us</a>
+            <a href="contact.html">Contact</a>
+        </div>
+
+        <div class="footer-column">
+            <h3>EXPLORE AUTOVEX</h3>
+            <a href="marketplace.html">All Spare Parts</a>
+            <a href="vehicles.html">Vehicle Discovery</a>
+            <a href="contact.html">Customer Support</a>
+        </div>
+
+        <div class="footer-column">
+            <h3>GET IN TOUCH</h3>
+            <p>Have questions about our products or services?</p>
+            <a href="contact.html" class="footer-contact-btn">CONTACT US →</a>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>&copy; 2026 AUTOVEX. All Rights Reserved.</p>
+        <p>Every Part. Every Drive.</p>
+    </div>
+
+</footer>
+
+<script src="script.js"></script>
+<script src="translations.js"></script>
+<script src="about-translations.js"></script>
+
+</body>
+</html>

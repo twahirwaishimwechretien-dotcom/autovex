@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contact AUTOVEX for automotive spare parts enquiries and customer support.">
+    <title>AUTOVEX | Contact</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <h1>AUTOVEX</h1>
+    <nav>
+        <a href="index.html">HOME</a>
+        <a href="marketplace.html">MARKETPLACE</a>
+        <a href="vehicles.html">VEHICLES</a>
+        <a href="about.html">ABOUT US</a>
+        <a href="contact.html">CONTACT</a>
+    </nav>
+</header>
+
+<section class="page-banner">
+    <h1>CONTACT AUTOVEX</h1>
+    <p>We're ready to hear from you.</p>
+</section>
+
+<section class="page-content">
+    <h2>Get In Touch</h2>
+
+    <form id="contactForm">
+
+        <input
+            type="text"
+            id="contactName"
+            placeholder="Your Name"
+            required
+        >
+
+        <input
+            type="email"
+            id="contactEmail"
+            placeholder="Your Email"
+            required
+        >
+
+        <input
+            type="text"
+            id="contactSubject"
+            placeholder="Subject"
+            required
+        >
+
+        <textarea
+            id="contactMessage"
+            placeholder="Your Message"
+            required
+        ></textarea>
+
+        <button type="submit">SEND ENQUIRY VIA WHATSAPP</button>
+
+    </form>
+</section>
+
+<footer class="main-footer">
+
+    <div class="footer-container">
+
+        <div class="footer-column footer-brand">
+            <h2>AUTOVEX<span>.</span></h2>
+            <p class="footer-tagline">EVERY PART. EVERY DRIVE.</p>
+            <p>Your destination for automotive spare parts. Discover components and keep every journey moving.</p>
+        </div>
+
+        <div class="footer-column">
+            <h3>QUICK LINKS</h3>
+            <a href="index.html">Home</a>
+            <a href="marketplace.html">Marketplace</a>
+            <a href="vehicles.html">Vehicles</a>
+            <a href="about.html">About Us</a>
+            <a href="contact.html">Contact</a>
+        </div>
+
+        <div class="footer-column">
+            <h3>EXPLORE AUTOVEX</h3>
+            <a href="marketplace.html">All Spare Parts</a>
+            <a href="vehicles.html">Vehicle Discovery</a>
+            <a href="contact.html">Customer Support</a>
+        </div>
+
+        <div class="footer-column">
+            <h3>GET IN TOUCH</h3>
+            <p>Have questions about our products or services?</p>
+            <a href="contact.html" class="footer-contact-btn">CONTACT US →</a>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>&copy; 2026 AUTOVEX. All Rights Reserved.</p>
+        <p>Every Part. Every Drive.</p>
+    </div>
+
+</footer>
+
+<script>
+const contactForm = document.getElementById("contactForm");
+
+contactForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const name = document.getElementById("contactName").value.trim();
+    const email = document.getElementById("contactEmail").value.trim();
+    const subject = document.getElementById("contactSubject").value.trim();
+    const message = document.getElementById("contactMessage").value.trim();
+
+    const phoneNumber = "971566479272";
+
+    const whatsappMessage =
+        "AUTOVEX CUSTOMER ENQUIRY\n\n" +
+        "Name: " + name + "\n" +
+        "Email: " + email + "\n" +
+        "Subject: " + subject + "\n" +
+        "Message: " + message;
+
+    const whatsappURL =
+        "https://wa.me/" + phoneNumber +
+        "?text=" + encodeURIComponent(whatsappMessage);
+
+    window.open(whatsappURL, "_blank");
+});
+</script>
+
+<script src="script.js"></script>
+<script src="translations.js"></script>
+<script src="contact-translations.js"></script>
+
+</body>
+</html>

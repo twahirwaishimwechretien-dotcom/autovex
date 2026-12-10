@@ -1,0 +1,729 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Discover quality automotive spare parts for different vehicle brands at AUTOVEX.">
+    <title>AUTOVEX | Every Part. Every Drive.</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        * { box-sizing: border-box; }
+
+        .home-page {
+            background: #eee0c8;
+            color: #402d23;
+            overflow-x: hidden;
+        }
+
+        .home-page a { text-decoration: none; }
+
+        /* HEADER */
+        .home-header {
+            min-height: 82px;
+            padding: 18px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+            background: #f7eddd;
+            border-bottom: 1px solid rgba(64,45,35,.12);
+        }
+
+        .home-header .logo,
+        .home-footer .logo {
+            color: #38271f;
+            font-size: 29px;
+            font-weight: 900;
+            letter-spacing: 2px;
+        }
+
+        .home-header .logo span,
+        .home-footer .logo span { color: #a71938; }
+
+        .home-header nav {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .home-header nav a {
+            color: #5b4538;
+            font-size: 11px;
+            font-weight: 900;
+            letter-spacing: 1.3px;
+            transition: .25s;
+        }
+
+        .home-header nav a:hover,
+        .home-header nav a.active { color: #a71938; }
+
+        /* BUTTONS */
+        .home-primary-btn,
+        .home-secondary-btn {
+            min-height: 52px;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 18px;
+            padding: 0 25px;
+            font-size: 11px;
+            font-weight: 900;
+            letter-spacing: 1.2px;
+            transition: .25s;
+        }
+
+        .home-primary-btn {
+            color: #fff;
+            background: #a71938;
+            border: 1px solid #a71938;
+        }
+
+        .home-primary-btn:hover {
+            background: #80132b;
+            transform: translateY(-3px);
+        }
+
+        .home-secondary-btn {
+            color: #8d1b35;
+            border: 1px solid #a71938;
+            background: transparent;
+        }
+
+        .home-secondary-btn:hover {
+            color: white;
+            background: #a71938;
+        }
+
+        /* HERO */
+        .home-hero {
+            min-height: 690px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            isolation: isolate;
+            background: #17120f;
+        }
+
+        .home-hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -2;
+            background-image: url("autovex-g-wagon.png");
+            background-size: cover;
+            background-position: center 56%;
+            background-repeat: no-repeat;
+            transform: scale(1.01);
+        }
+
+        .home-hero::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            background: linear-gradient(
+                90deg,
+                rgba(15,11,9,.96) 0%,
+                rgba(15,11,9,.86) 27%,
+                rgba(15,11,9,.52) 48%,
+                rgba(15,11,9,.10) 75%,
+                rgba(15,11,9,.02) 100%
+            );
+        }
+
+        .home-hero-content {
+            width: min(620px, 56%);
+            padding: 95px 0 95px 9%;
+        }
+
+        .home-eyebrow {
+            color: #a71938;
+            font-size: 10px;
+            font-weight: 900;
+            letter-spacing: 3px;
+            margin: 0 0 19px;
+        }
+
+        .home-hero .home-eyebrow { color: #e9bca7; }
+
+        .home-hero h1 {
+            color: #fff;
+            font-size: clamp(44px, 6.5vw, 82px);
+            font-weight: 900;
+            line-height: .98;
+            letter-spacing: -2.5px;
+            margin: 0 0 25px;
+            text-shadow: 0 4px 20px rgba(0,0,0,.4);
+        }
+
+        .home-hero h1 span { color: #e34a62; }
+
+        .home-hero-description {
+            max-width: 440px;
+            color: rgba(255,255,255,.91);
+            font-size: 15px;
+            line-height: 1.9;
+            margin-bottom: 32px;
+        }
+
+        .home-hero-note {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 38px;
+            color: rgba(255,255,255,.72);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+        }
+
+        .home-hero-note span {
+            width: 35px;
+            height: 1px;
+            background: #e34a62;
+        }
+
+        /* CATEGORY SECTION */
+        .home-featured {
+            padding: 95px 7%;
+            background: #eee0c8;
+        }
+
+        .home-section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            gap: 25px;
+            margin-bottom: 38px;
+        }
+
+        .home-section-heading h2,
+        .home-about h2,
+        .home-cta h2 {
+            color: #402d23;
+            font-size: clamp(29px, 4vw, 47px);
+            line-height: 1.08;
+            font-weight: 900;
+            margin: 0;
+        }
+
+        .home-view-all {
+            color: #8d1b35;
+            font-size: 10px;
+            font-weight: 900;
+            letter-spacing: 1px;
+            white-space: nowrap;
+        }
+
+        .home-category-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 23px;
+        }
+
+        .home-category-card {
+            display: block;
+            overflow: hidden;
+            background: #f8efdf;
+            border: 1px solid rgba(83,54,37,.13);
+            color: inherit;
+            transition: .3s ease;
+        }
+
+        .home-category-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 18px 38px rgba(66,43,30,.14);
+        }
+
+        /* CATEGORY IMAGE PHOTOS */
+        .home-category-image {
+            height: 220px;
+            position: relative;
+            overflow: hidden;
+            display: block;
+            padding: 0;
+            background: #38271f;
+        }
+
+        .home-category-image img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+            object-position: center;
+            transition: transform .5s ease;
+        }
+
+        .home-category-card:hover .home-category-image img {
+            transform: scale(1.07);
+        }
+
+        .home-category-image::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            width: 100%;
+            height: 100%;
+            border: 0;
+            border-radius: 0;
+            background: linear-gradient(
+                0deg,
+                rgba(20,12,10,.68) 0%,
+                rgba(20,12,10,.12) 55%,
+                transparent 100%
+            );
+        }
+
+        .home-category-image::after { display: none; }
+
+        .home-category-number {
+            position: absolute;
+            z-index: 2;
+            left: 18px;
+            bottom: 17px;
+            color: #fff;
+            font-size: 11px;
+            font-weight: 900;
+            letter-spacing: 2px;
+        }
+
+        .home-category-info { padding: 25px; }
+
+        .home-category-info p {
+            color: #9b6b4d;
+            font-size: 10px;
+            font-weight: 900;
+            letter-spacing: 1.5px;
+            margin: 0 0 10px;
+        }
+
+        .home-category-info h3 {
+            color: #402d23;
+            font-size: 19px;
+            margin: 0 0 20px;
+        }
+
+        .home-category-info > span {
+            color: #a71938;
+            font-size: 10px;
+            font-weight: 900;
+            letter-spacing: 1px;
+        }
+
+        /* ABOUT */
+        .home-about {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 45px;
+            padding: 95px 9%;
+            background: #e2cfb3;
+        }
+
+        .home-about-content { max-width: 650px; }
+
+        .home-about-content > p:not(.home-eyebrow) {
+            max-width: 570px;
+            color: #665044;
+            line-height: 1.9;
+            margin: 23px 0 30px;
+        }
+
+        .home-about-mark {
+            flex: 0 0 225px;
+            width: 225px;
+            height: 225px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border: 1px solid rgba(125,30,51,.4);
+            border-radius: 50%;
+            color: #a71938;
+        }
+
+        .home-about-mark span {
+            font-size: 90px;
+            line-height: 1;
+            font-weight: 900;
+        }
+
+        .home-about-mark p {
+            text-align: center;
+            font-size: 10px;
+            line-height: 1.7;
+            font-weight: 900;
+            letter-spacing: 2px;
+        }
+
+        /* BOTTOM CTA */
+        .home-cta {
+            padding: 95px 7%;
+            text-align: center;
+            background: #f7eddd;
+        }
+
+        .home-page .home-cta h2 {
+            color: #A71938 !important;
+            margin-bottom: 18px;
+        }
+
+        .home-page .home-cta > p:not(.home-eyebrow) {
+            color: #A71938 !important;
+            line-height: 1.8;
+            margin: 0 auto 28px;
+        }
+
+        .home-page .home-cta .home-eyebrow { color: #8d102d; }
+
+        .home-cta-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 13px;
+        }
+
+        /* FOOTER */
+        .home-footer {
+            padding: 65px 7% 22px;
+            background: #38271f;
+            color: #f5ead8;
+        }
+
+        .home-footer-main {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 45px;
+            padding-bottom: 45px;
+        }
+
+        .home-footer .logo { color: #fff; }
+
+        .home-footer-brand > p:last-child,
+        .home-footer-column p {
+            color: #d0bba5;
+            line-height: 1.8;
+            font-size: 13px;
+            max-width: 340px;
+        }
+
+        .home-footer-tagline {
+            color: #d7a18d;
+            font-size: 10px;
+            font-weight: 900;
+            letter-spacing: 2px;
+            margin: 12px 0;
+        }
+
+        .home-footer-column {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 13px;
+        }
+
+        .home-footer-column h3 {
+            color: #fff;
+            font-size: 12px;
+            letter-spacing: 1.5px;
+            margin: 8px 0;
+        }
+
+        .home-footer-column a {
+            color: #e4d4c2;
+            font-size: 13px;
+            transition: .2s;
+        }
+
+        .home-footer-column a:hover { color: #f08a9c; }
+
+        .home-footer-column .home-footer-contact {
+            color: #f08a9c;
+            font-weight: 900;
+        }
+
+        .home-footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+            border-top: 1px solid rgba(255,255,255,.16);
+            padding-top: 20px;
+        }
+
+        .home-footer-bottom p {
+            color: #cbb7a4;
+            font-size: 10px;
+            letter-spacing: 1px;
+        }
+
+        /* KEEP QUICK LINKS AND SUPPORT WINE RED */
+        #autovex-home-footer .home-footer-column h3,
+        #autovex-home-footer .home-footer-column a,
+        #autovex-home-footer .home-footer-column p,
+        #autovex-home-footer .home-footer-column .home-footer-contact {
+            color: #E34A62 !important;
+        }
+
+        /* TABLET */
+        @media (max-width: 900px) {
+            .home-hero { min-height: 620px; }
+
+            .home-hero-content {
+                width: 65%;
+                padding-left: 7%;
+            }
+
+            .home-hero::before { background-position: 58% center; }
+
+            .home-category-grid { gap: 15px; }
+            .home-category-image { height: 190px; }
+        }
+
+        /* MOBILE */
+        @media (max-width: 680px) {
+            .home-header {
+                align-items: flex-start;
+                flex-direction: column;
+                padding: 18px 6%;
+            }
+
+            .home-header nav { gap: 13px 18px; }
+
+            .home-hero { min-height: 620px; }
+
+            .home-hero-content {
+                width: 92%;
+                padding: 75px 7%;
+            }
+
+            .home-hero::before { background-position: 61% center; }
+
+            .home-hero::after {
+                background: linear-gradient(
+                    90deg,
+                    rgba(15,11,9,.93) 0%,
+                    rgba(15,11,9,.78) 58%,
+                    rgba(15,11,9,.28) 100%
+                );
+            }
+
+            .home-category-grid { grid-template-columns: 1fr; }
+
+            .home-section-heading {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .home-about {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .home-about-mark { align-self: center; }
+
+            .home-footer-main {
+                grid-template-columns: 1fr;
+                gap: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body class="home-page">
+
+    <header class="home-header">
+        <a href="index.html" class="logo">AUTOVEX<span>.</span></a>
+
+        <nav>
+            <a href="index.html" class="active">HOME</a>
+            <a href="marketplace.html">PARTS</a>
+            <a href="about.html">ABOUT</a>
+            <a href="vehicles.html">VEHICLES</a>
+            <a href="contact.html">CONTACT</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="home-hero">
+            <div class="home-hero-content">
+                <p class="home-eyebrow">AUTOMOTIVE PARTS. MADE SIMPLE.</p>
+
+                <h1>
+                    EVERY COMPONENT<br>
+                    <span>MATTERS.</span>
+                </h1>
+
+                <p class="home-hero-description">
+                    Find the right parts for your vehicle.
+                    Explore automotive components from different
+                    categories and keep every journey moving.
+                </p>
+
+                <a href="marketplace.html" class="home-primary-btn">
+                    FIND YOUR PART <span>→</span>
+                </a>
+
+                <div class="home-hero-note">
+                    <span></span>
+                    EVERY PART. EVERY DRIVE.
+                </div>
+            </div>
+        </section>
+
+        <section class="home-featured">
+            <div class="home-section-heading">
+                <div>
+                    <p class="home-eyebrow">EXPLORE AUTOVEX</p>
+                    <h2>FIND WHAT YOU NEED.</h2>
+                </div>
+
+                <a href="marketplace.html" class="home-view-all">
+                    VIEW ALL PARTS →
+                </a>
+            </div>
+
+            <div class="home-category-grid">
+
+                <a href="marketplace.html" class="home-category-card">
+                    <div class="home-category-image">
+                        <img src="spare-parts.jpg" alt="Premium automotive spare parts">
+                        <span class="home-category-number">01 / ENGINE</span>
+                    </div>
+
+                    <div class="home-category-info">
+                        <p>ENGINE &amp; PERFORMANCE</p>
+                        <h3>ENGINE COMPONENTS</h3>
+                        <span>EXPLORE PARTS →</span>
+                    </div>
+                </a>
+
+                <a href="marketplace.html" class="home-category-card">
+                    <div class="home-category-image">
+                        <img src="voltix-apex.jpg" alt="Orange VOLTIX APEX hypercar">
+                        <span class="home-category-number">02 / VOLTIX APEX</span>
+                    </div>
+
+                    <div class="home-category-info">
+                        <p>PERFORMANCE &amp; DESIGN</p>
+                        <h3>VOLTIX APEX</h3>
+                        <span>EXPLORE VEHICLES →</span>
+                    </div>
+                </a>
+
+                <a href="about.html" class="home-category-card">
+                    <div class="home-category-image">
+                        <img src="autovex-showcase.jpg" alt="AUTOVEX automotive website showcase">
+                        <span class="home-category-number">03 / AUTOVEX</span>
+                    </div>
+
+                    <div class="home-category-info">
+                        <p>DISCOVER OUR PLATFORM</p>
+                        <h3>THE AUTOVEX EXPERIENCE</h3>
+                        <span>DISCOVER AUTOVEX →</span>
+                    </div>
+                </a>
+
+            </div>
+        </section>
+
+        <section class="home-about">
+            <div class="home-about-content">
+                <p class="home-eyebrow">THE AUTOVEX STANDARD</p>
+
+                <h2>THE RIGHT PART.<br>THE RIGHT JOURNEY.</h2>
+
+                <p>
+                    AUTOVEX brings automotive spare parts together
+                    in one place. Explore available components,
+                    discover vehicle brands and contact our team
+                    when you need assistance.
+                </p>
+
+                <a href="vehicles.html" class="home-secondary-btn">
+                    EXPLORE VEHICLES →
+                </a>
+            </div>
+
+            <div class="home-about-mark">
+                <span>A.</span>
+                <p>EVERY PART.<br>EVERY DRIVE.</p>
+            </div>
+        </section>
+
+        <section class="home-cta">
+            <p class="home-eyebrow">YOUR NEXT JOURNEY STARTS HERE</p>
+
+            <h2>YOUR VEHICLE DESERVES<br>THE RIGHT PARTS.</h2>
+
+            <p>
+                Explore our marketplace and find components for your vehicle.
+            </p>
+
+            <div class="home-cta-buttons">
+                <a href="marketplace.html" class="home-primary-btn">
+                    BROWSE PARTS →
+                </a>
+
+                <a href="contact.html" class="home-secondary-btn">
+                    CONTACT US
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="home-footer" id="autovex-home-footer">
+        <div class="home-footer-main">
+
+            <div class="home-footer-brand">
+                <a href="index.html" class="logo">AUTOVEX<span>.</span></a>
+
+                <p class="home-footer-tagline">
+                    EVERY PART. EVERY DRIVE.
+                </p>
+
+                <p>
+                    Your destination for automotive spare parts.
+                    Discover components and keep every journey moving.
+                </p>
+            </div>
+
+            <div class="home-footer-column">
+                <h3>QUICK LINKS</h3>
+                <a href="index.html">Home</a>
+                <a href="marketplace.html">Parts</a>
+                <a href="vehicles.html">Vehicles</a>
+                <a href="about.html">About Us</a>
+                <a href="contact.html">Contact</a>
+            </div>
+
+            <div class="home-footer-column">
+                <h3>SUPPORT</h3>
+                <p>Need help finding a part?</p>
+                <a href="contact.html" class="home-footer-contact">
+                    GET IN TOUCH →
+                </a>
+            </div>
+
+        </div>
+
+        <div class="home-footer-bottom">
+            <p>© 2026 AUTOVEX. ALL RIGHTS RESERVED.</p>
+            <p>EVERY PART. EVERY DRIVE.</p>
+        </div>
+    </footer>
+
+    <!-- AUTOVEX MULTILINGUAL SYSTEM -->
+    <script src="translations.js"></script>
+
+</body>
+</html>
