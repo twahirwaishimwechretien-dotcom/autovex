@@ -1,0 +1,280 @@
+/* ==========================================================
+   AUTOVEX - ONE PAGE: Vehicles + Contact sections (Stage B/C)
+   Existing cream / brown / wine colours only.
+   ========================================================== */
+
+.av-vehicles,
+.av-contact { scroll-margin-top: var(--av-header, 78px); color: #402d23; }
+
+.av-vehicles { background: #f7eddd; padding: 90px 7% 80px; }
+.av-contact  { background: #eee0c8; padding: 90px 7%; display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+
+.av-head { max-width: 760px; margin: 0 auto 46px; text-align: center; }
+
+.av-eyebrow {
+    display: inline-block;
+    color: #a71938;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 2.4px;
+    margin-bottom: 14px;
+}
+
+.av-head h2,
+.av-contact-copy h2 {
+    color: #402d23;
+    font-size: clamp(34px, 5vw, 62px);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -2px;
+    margin: 0 0 16px;
+}
+
+.av-head h2 span,
+.av-contact-copy h2 span { color: #a71938; }
+
+.av-head p,
+.av-contact-copy p { color: #5b4538; font-size: 15px; line-height: 1.8; margin: 0 0 10px; }
+
+.av-contact-note { font-size: 13px !important; }
+
+/* finder cards */
+.av-finders {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    max-width: 1180px;
+    margin: 0 auto;
+}
+
+.av-card {
+    background: #eee0c8;
+    border: 1px solid rgba(64, 45, 35, .14);
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow: 0 14px 34px rgba(64, 45, 35, .08);
+}
+
+.av-contact .av-card { background: #f7eddd; }
+
+.av-label {
+    display: block;
+    color: #a71938;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 1.8px;
+    margin-bottom: 10px;
+}
+
+.av-card h3 { color: #402d23; font-size: 20px; font-weight: 900; margin: 0 0 8px; text-transform: uppercase; }
+.av-card > p { color: #5b4538; font-size: 13.5px; line-height: 1.7; margin: 0 0 16px; }
+
+.av-form { display: grid; gap: 12px; }
+
+.av-form input,
+.av-form select,
+.av-form textarea {
+    width: 100%;
+    min-width: 0;
+    min-height: 50px;
+    padding: 0 16px;
+    border: 1px solid rgba(64, 45, 35, .25);
+    border-radius: 10px;
+    background: #f7eddd;
+    color: #402d23;
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+}
+
+.av-contact .av-form input,
+.av-contact .av-form textarea { background: #eee0c8; }
+
+.av-form textarea { padding: 14px 16px; resize: vertical; }
+
+.av-form input::placeholder,
+.av-form textarea::placeholder { color: #5b4538; opacity: .7; }
+
+.av-form input:focus,
+.av-form select:focus,
+.av-form textarea:focus { border-color: #a71938; box-shadow: 0 0 0 3px rgba(167, 25, 56, .15); }
+
+.av-form button,
+.av-vin-results button,
+.av-compatible .product-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 50px;
+    padding: 0 24px;
+    border: 1px solid #a71938;
+    border-radius: 999px;
+    background: #a71938;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 1.2px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background .2s;
+}
+
+.av-form button:hover,
+.av-vin-results button:hover,
+.av-compatible .product-btn:hover { background: #80132b; border-color: #80132b; }
+
+.av-form button:disabled { opacity: .6; cursor: wait; }
+
+.av-vin-results { margin-top: 14px; color: #402d23; font-size: 13px; line-height: 1.7; }
+.av-vin-results h3 { color: #a71938; margin: 0 0 6px; }
+.av-vin-results p { margin: 4px 0; }
+.av-vin-results button { margin-top: 10px; }
+.av-note { margin: 12px 0 0 !important; color: #5b4538; font-size: 11.5px !important; }
+.av-message { min-height: 20px; margin: 12px 0 0 !important; color: #a71938 !important; font-size: 13px !important; font-weight: 700; }
+
+/* compatible parts found by the vehicle finder */
+.av-compatible {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+    max-width: 1180px;
+    margin: 26px auto 0;
+}
+
+.av-compatible:empty { display: none; }
+
+.av-vehicles .product-card {
+    background: #eee0c8;
+    border: 1px solid rgba(64, 45, 35, .14);
+    border-radius: 14px;
+    padding: 14px;
+    color: #402d23;
+    overflow: hidden;
+}
+
+.av-vehicles .product-card:hover { transform: none; box-shadow: 0 12px 26px rgba(64, 45, 35, .14); border-color: #a71938; }
+.av-vehicles .product-card h3 { color: #402d23; font-size: 17px; margin: 12px 0 8px; }
+.av-vehicles .product-card h4 { color: #a71938; margin: 12px 0; }
+.av-vehicles .product-card p { color: #5b4538; font-size: 13px; line-height: 1.55; margin: 0 0 4px; }
+.av-vehicles .product-card > span { display: inline-block; color: #a71938; font-size: 11px; font-weight: 900; letter-spacing: 1px; text-transform: uppercase; }
+.av-vehicles .compatible-product-image { display: block; width: 100%; height: 190px; object-fit: contain; background: #402d23; border-radius: 10px; }
+.av-vehicles .product-image-placeholder { min-height: 150px; display: flex; align-items: center; justify-content: center; padding: 14px; background: #402d23; color: #f7eddd; border-radius: 10px; text-align: center; font-size: 13px; }
+
+/* featured vehicles */
+.av-subhead {
+    max-width: 1180px;
+    margin: 64px auto 20px;
+    color: #402d23;
+    font-size: clamp(20px, 2.6vw, 28px);
+    font-weight: 900;
+    letter-spacing: .5px;
+}
+
+.av-vgrid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 16px;
+    max-width: 1180px;
+    margin: 0 auto;
+}
+
+.av-vcard {
+    background: #eee0c8;
+    border: 1px solid rgba(64, 45, 35, .14);
+    border-radius: 14px;
+    padding: 10px;
+    text-align: center;
+    transition: transform .25s, box-shadow .25s;
+}
+
+.av-vcard:hover { transform: translateY(-4px); box-shadow: 0 14px 28px rgba(64, 45, 35, .14); }
+.av-vcard img { display: block; width: 100%; height: 130px; object-fit: contain; background: #402d23; border-radius: 9px; }
+.av-vcard h3 { color: #402d23; font-size: 14px; margin: 10px 0 4px; }
+.av-vcard p { color: #5b4538; font-size: 12px; margin: 0 0 4px; }
+
+@media (max-width: 1000px) {
+    .av-vgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 800px) {
+    .av-vehicles { padding: 64px 6% 56px; }
+    .av-contact { grid-template-columns: 1fr; padding: 64px 6%; gap: 30px; }
+    .av-finders { grid-template-columns: 1fr; }
+    .av-card { padding: 22px; }
+    .av-vgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .av-vcard img { height: 100px; }
+}
+
+/* ----------------------------------------------------------
+   Vehicles hero: the original Voltix car photo on the right,
+   finders on the left (cream overlay instead of black)
+   ---------------------------------------------------------- */
+.av-vhero {
+    position: relative;
+    isolation: isolate;
+    margin: -90px -7% 10px;
+    padding: 80px 7% 60px;
+    min-height: 640px;
+    overflow: hidden;
+    background-color: #f7eddd;
+    background-image:
+        linear-gradient(90deg, #f7eddd 0%, rgba(247, 237, 221, .97) 34%, rgba(247, 237, 221, .72) 52%, rgba(247, 237, 221, 0) 78%),
+        linear-gradient(0deg, #f7eddd 0%, rgba(247, 237, 221, 0) 22%),
+        url("voltix-inferno-front.jpg");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center 48%;
+}
+
+.av-vhero-content { width: min(100%, 640px); }
+.av-vhero .av-head { margin: 0 0 26px; text-align: left; max-width: none; }
+.av-vhero .av-finders { grid-template-columns: 1fr; gap: 16px; max-width: none; margin: 0; }
+.av-vhero .av-card { background: rgba(238, 224, 200, .92); }
+
+/* the old global rules for these ids were dark: put them in cream */
+.av-vehicles #vinEnquiryForm { display: grid; gap: 12px; }
+
+.av-vehicles #vinEnquiryForm input,
+.av-vehicles #vinEnquiryForm textarea {
+    background: #f7eddd;
+    color: #402d23;
+    border: 1px solid rgba(64, 45, 35, .25);
+    border-radius: 10px;
+    padding: 0 16px;
+    min-height: 50px;
+    font-size: 14px;
+}
+
+.av-vehicles #vinEnquiryForm textarea { padding: 14px 16px; }
+.av-vehicles #vinEnquiryForm input::placeholder,
+.av-vehicles #vinEnquiryForm textarea::placeholder { color: #5b4538; opacity: .7; }
+.av-vehicles #vinEnquiryForm input:focus,
+.av-vehicles #vinEnquiryForm textarea:focus { border-color: #a71938; }
+
+.av-vehicles #vinEnquiryForm button,
+.av-vehicles #find-parts-btn {
+    background: #a71938;
+    color: #ffffff;
+    border: 1px solid #a71938;
+    border-radius: 999px;
+    min-height: 50px;
+    padding: 0 24px;
+    transform: none;
+}
+
+.av-vehicles #vinEnquiryForm button:hover,
+.av-vehicles #find-parts-btn:hover { background: #80132b; border-color: #80132b; transform: none; }
+
+@media (max-width: 800px) {
+    .av-vhero {
+        margin: -64px -6% 6px;
+        padding: 56px 6% 44px;
+        min-height: 0;
+        background-image:
+            linear-gradient(90deg, rgba(247, 237, 221, .97), rgba(247, 237, 221, .86)),
+            linear-gradient(0deg, #f7eddd 0%, rgba(247, 237, 221, 0) 40%),
+            url("voltix-inferno-front.jpg");
+        background-position: 58% center;
+    }
+    .av-vhero .av-head { text-align: left; }
+}

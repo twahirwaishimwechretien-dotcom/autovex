@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AUTOVEX | 3D viewer</title>
+<style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; overflow: hidden; font-family: Arial, Helvetica, sans-serif; }
+    body {
+        background: radial-gradient(70% 70% at 50% 45%, #FFF9EF 0%, #F1E3CB 55%, #E8D5B3 100%);
+        color: #4A3428;
+        touch-action: none;
+    }
+    canvas { display: block; width: 100%; height: 100%; cursor: grab; }
+    canvas:active { cursor: grabbing; }
+
+    .tools {
+        position: fixed;
+        left: 50%;
+        bottom: 92px;
+        transform: translateX(-50%);
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 10px 18px;
+        background: rgba(241, 227, 203, .94);
+        border: 1px solid rgba(74, 52, 40, .18);
+        border-radius: 999px;
+        box-shadow: 0 10px 26px rgba(74, 52, 40, .14);
+        font-size: 11px;
+        font-weight: 900;
+        letter-spacing: 1.6px;
+        white-space: nowrap;
+    }
+    .tools input[type=range] { width: 140px; accent-color: #A71938; }
+    .tools button {
+        background: transparent;
+        color: #A71938;
+        border: 1px solid #A71938;
+        border-radius: 999px;
+        padding: 7px 14px;
+        font-size: 10px;
+        font-weight: 900;
+        letter-spacing: 1.4px;
+        cursor: pointer;
+    }
+    .tools button:hover { background: #A71938; color: #fff; }
+
+    .hint {
+        position: fixed;
+        top: 22px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 10px;
+        font-weight: 900;
+        letter-spacing: 2.2px;
+        color: #6a5040;
+        pointer-events: none;
+        text-align: center;
+        transition: opacity .6s;
+    }
+    .msg {
+        position: fixed; inset: 0; display: none; align-items: center; justify-content: center;
+        padding: 30px; text-align: center; font-weight: 800; letter-spacing: 1px; color: #4A3428;
+    }
+    @media (max-width: 600px) {
+        .tools { bottom: 120px; gap: 10px; padding: 9px 14px; }
+        .tools input[type=range] { width: 100px; }
+        .hint { top: 70px; font-size: 9px; }
+    }
+</style>
+<script type="importmap">
+{
+    "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+}
+</script>
+</head>
+<body>
+
+<div class="hint" id="hint">DRAG TO ROTATE &nbsp;•&nbsp; SCROLL OR PINCH TO ZOOM</div>
+
+<div class="tools" id="tools">
+    <span>EXPLODE VIEW</span>
+    <input type="range" id="explode" min="0" max="100" value="0" aria-label="Explode view">
+    <button type="button" id="reset">RESET</button>
+</div>
+
+<div class="msg" id="msg">3D is not available on this device. Please use the photo view.</div>
+
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { makeEnvironment, makeMaterials, shadowTexture } from "../autovex-parts.js";
+import { ALL_PARTS as PARTS } from "../autovex-parts-final.js";
+
+const params = new URLSearchParams(location.search);
+const key = params.get("part");
+const lowPower = (navigator.hardwareConcurrency || 4) <= 2;
+
+function fail() {
+    document.getElementById("msg").style.display = "flex";
+    document.getElementById("tools").style.display = "none";
+    document.getElementById("hint").style.display = "none";
+}
+
+function webgl() {
+    try {
+        const c = document.createElement("canvas");
+        return !!(c.getContext("webgl2") || c.getContext("webgl"));
+    } catch (e) { return false; }
+}
+
+if (!PARTS[key] || !webgl()) {
+    fail();
+} else {
+    try { run(); } catch (err) { console.error("AUTOVEX viewer failed:", err); fail(); }
+}
+
+function run() {
+    const renderer = new THREE.WebGLRenderer({ antialias: !lowPower, alpha: true });
+    renderer.setPixelRatio(lowPower ? 1 : Math.min(window.devicePixelRatio || 1, 1.75));
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.0;
+    renderer.setClearColor(0x000000, 0);
+    document.body.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    scene.environment = makeEnvironment(renderer);
+    const light = new THREE.DirectionalLight(0xfff1dc, 1.4);
+    light.position.set(4, 6, 6);
+    scene.add(light);
+
+    const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
+    const HOME = new THREE.Vector3(0, 0.6, 14);
+    camera.position.copy(HOME);
+
+    const M = makeMaterials();
+    const model = PARTS[key](M, { lowPower: lowPower });
+    const holder = new THREE.Group();
+    holder.add(model.group);
+    holder.scale.setScalar(0.95 * (model.size || 1));
+    holder.rotation.set(0.16, -0.65, 0);
+    scene.add(holder);
+
+    model.parts.forEach(function (p) { p.base = p.o.position.clone(); });
+
+    const shadow = new THREE.Mesh(
+        new THREE.PlaneGeometry(6.5, 6.5),
+        new THREE.MeshBasicMaterial({ map: shadowTexture(), transparent: true, depthWrite: false })
+    );
+    shadow.rotation.x = -Math.PI / 2;
+    shadow.position.y = (model.floor !== undefined ? model.floor : -2.9) * holder.scale.x;
+    scene.add(shadow);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.08;
+    controls.enablePan = false;
+    controls.minDistance = 7;
+    controls.maxDistance = 24;
+    controls.autoRotate = true;
+    controls.autoRotateSpeed = 1.6;
+    controls.target.set(0, 0, 0);
+
+    let resumeTimer = null;
+    controls.addEventListener("start", function () {
+        controls.autoRotate = false;
+        clearTimeout(resumeTimer);
+        document.getElementById("hint").style.opacity = "0";
+    });
+    controls.addEventListener("end", function () {
+        resumeTimer = setTimeout(function () { controls.autoRotate = true; }, 4000);
+    });
+
+    // explode slider
+    let explode = 0, targetExplode = 0;
+    const slider = document.getElementById("explode");
+    slider.addEventListener("input", function () { targetExplode = Number(slider.value) / 100; });
+    document.getElementById("reset").addEventListener("click", function () {
+        slider.value = 0;
+        targetExplode = 0;
+        camera.position.copy(HOME);
+        controls.target.set(0, 0, 0);
+        holder.rotation.set(0.16, -0.65, 0);
+        controls.autoRotate = true;
+        controls.update();
+    });
+
+    function resize() {
+        const w = window.innerWidth, h = window.innerHeight;
+        renderer.setSize(w, h, false);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        holder.position.y = w / h < 0.9 ? 0.9 : 0;     // phones: part sits higher, tools below
+    }
+    window.addEventListener("resize", resize);
+    resize();
+
+    const clock = new THREE.Clock();
+    let spin = 0, elapsed = 0;
+
+    function frame() {
+        requestAnimationFrame(frame);
+        if (document.hidden) { clock.getDelta(); return; }
+        const dt = Math.min(clock.getDelta(), 0.05);
+        elapsed += dt;
+        spin += dt * 0.7;
+
+        explode += (targetExplode - explode) * Math.min(1, dt * 7);
+        model.parts.forEach(function (p) {
+            p.o.position.set(
+                p.base.x + p.v[0] * explode * 1.15,
+                p.base.y + p.v[1] * explode * 1.15,
+                p.base.z + p.v[2] * explode * 1.15
+            );
+        });
+        model.tick(dt, spin);
+        if (model.spark) {
+            const pulse = 0.5 + 0.5 * Math.sin(elapsed * 22) * Math.sin(elapsed * 7.3);
+            model.spark.material.opacity = (1 - Math.min(1, explode * 3)) * (0.35 + 0.65 * pulse);
+            model.spark.scale.setScalar(0.35 + 0.45 * pulse);
+        }
+
+        controls.update();
+        renderer.render(scene, camera);
+    }
+    frame();
+}
+</script>
+</body>
+</html>
