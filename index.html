@@ -33,6 +33,7 @@
     <link rel="stylesheet" href="onepage-sections.css">
     <link rel="stylesheet" href="onepage-cream-2.css">
     <link rel="stylesheet" href="onepage-about.css">
+    <link rel="stylesheet" href="onepage-about2.css">
     <link rel="stylesheet" href="onepage-fixes.css">
     <link rel="stylesheet" href="onepage-mobile.css">
     <script>document.documentElement.classList.add("av-js");setTimeout(function(){document.documentElement.classList.add("av-reveal-off")},6000);</script>
@@ -60,6 +61,22 @@
     .av-contact-copy .av-mini3d { height: 230px; max-width: 380px; margin-top: 22px; }
     </style>
     <noscript><style>#av-loader { display: none; }</style></noscript>
+    <style>
+    /* the portal replaces the old hero; if it cannot start, the old hero comes back */
+    html:not(.av-portal-off) .home-hero { display: none; }
+    </style>
+    <style>
+    /* NO photo flash: cards that have a 3D part never show the photo (clean cream card while 3D loads),
+       and the old photo cards under "Find what you need" stay hidden because the 3D slider replaces them.
+       If 3D is not available on a device, the class av-3d-off brings the photos back. */
+    .product-card[data-av-part] .product-image-wrapper {
+        background: radial-gradient(70% 70% at 50% 45%, #FFF9EF 0%, #F1E3CB 60%, #E8D5B3 100%) !important;
+    }
+    .product-card[data-av-part] .product-image-wrapper img { opacity: 0 !important; }
+    html:not(.av-3d-off) .home-featured { visibility: hidden; }
+    html.av-3d-off .product-card[data-av-part] .product-image-wrapper { background: none !important; }
+    html.av-3d-off .product-card[data-av-part] .product-image-wrapper img { opacity: 1 !important; }
+    </style>
     <style>
     /* product cards: the live 3D part replaces the photo once it is ready */
     .product-image-wrapper.av-has3d {
@@ -1125,7 +1142,7 @@
     <!-- AUTOVEX MULTILINGUAL SYSTEM -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="supabase.js"></script>
-    <script src="marketplace-supabase-v6.js"></script>
+    <script src="marketplace-supabase-v7.js"></script>
     <script src="translations.js"></script>
     <script src="vehicle-translations.js"></script>
     <script src="contact-translations.js"></script>
@@ -1185,9 +1202,12 @@ contactForm.addEventListener("submit", function(event) {
 
     <!-- 3D PARTS STORY -->
     <script type="module" src="autovex-3d-v6.js"></script>
-    <script type="module" src="card-3d-v6.js"></script>
+    <script type="module" src="card-3d-v7.js"></script>
     <script type="module" src="section-3d.js"></script>
-    <script type="module" src="hero-slider-v3.js"></script>
+    <script type="module" src="hero-slider-v4.js"></script>
+    <script type="module" src="serpentine-v3.js"></script>
+    <script type="module" src="stories-v5.js"></script>
+    <script type="module" src="portal.js"></script>
     <script src="hero-bits.js" defer></script>
 
     <!-- scroll motion: hero push-in + soft reveals -->
@@ -1253,6 +1273,21 @@ contactForm.addEventListener("submit", function(event) {
             box.querySelectorAll(".product-card").forEach(watch);
         });
     })();
+    </script>
+
+    <!-- safety net: if the portal never starts, bring the old hero back -->
+    <script>
+    setTimeout(function () {
+        if (!document.getElementById("portal")) document.documentElement.classList.add("av-portal-off");
+    }, 9000);
+    </script>
+
+    <!-- safety net: if 3D never starts (for example no internet for the 3D library), show the photos -->
+    <script>
+    setTimeout(function () {
+        var started = document.querySelector(".av-has3d") || document.querySelector(".av-showcase");
+        if (!started) document.documentElement.classList.add("av-3d-off");
+    }, 9000);
     </script>
 
     <!-- menu: keep header height + highlight current section -->
