@@ -1,0 +1,13 @@
+/* ==========================================================
+   AUTOVEX - ONE PAGE: footer back to its original look
+   The footer text (cream and wine-pink) was designed for the
+   original dark-brown footer, so it gets that brown back.
+   ========================================================== */
+
+body.home-page .home-footer {
+    background: #38271f !important;
+    color: #f5ead8;
+    border-top: 0;
+}
+
+body.home-page .home-footer .logo { color: #ffffff; }

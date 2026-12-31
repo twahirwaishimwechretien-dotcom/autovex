@@ -1,0 +1,300 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AUTOVEX 3D Fuel Pump</title>
+
+<style>
+* { box-sizing: border-box; }
+
+html, body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #FFF9EF;
+}
+
+#viewer {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    touch-action: none;
+}
+
+#loading {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: #76583F;
+    font: 13px Arial, sans-serif;
+    background: #FFF9EF;
+    z-index: 5;
+}
+
+#brand {
+    position: absolute;
+    top: 14px;
+    left: 17px;
+    z-index: 2;
+    color: #76583F;
+    font: 700 11px Arial, sans-serif;
+    letter-spacing: 2px;
+    pointer-events: none;
+}
+
+#hint {
+    position: absolute;
+    bottom: 12px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    color: #76583F;
+    font: 10px Arial, sans-serif;
+    letter-spacing: 1px;
+    pointer-events: none;
+}
+</style>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+
+<body>
+<div id="viewer">
+    <div id="brand">AUTOVEX · 3D COLLECTION</div>
+    <div id="loading">Loading 3D fuel pump...</div>
+    <div id="hint">DRAG TO ROTATE · SCROLL TO ZOOM</div>
+</div>
+
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+
+const viewer = document.getElementById("viewer");
+const loading = document.getElementById("loading");
+
+try {
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color("#FFF9EF");
+
+    const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
+    camera.position.set(4.2, 2.4, 5.4);
+
+    const renderer = new THREE.WebGLRenderer({
+        antialias: true,
+        alpha: false
+    });
+
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.15;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+    viewer.appendChild(renderer.domElement);
+
+    // LIGHTING
+    scene.add(new THREE.HemisphereLight("#FFFFFF", "#C9B69B", 2.1));
+
+    const keyLight = new THREE.DirectionalLight("#FFFFFF", 3.2);
+    keyLight.position.set(4, 7, 5);
+    keyLight.castShadow = true;
+    scene.add(keyLight);
+
+    const fillLight = new THREE.DirectionalLight("#D8B98F", 2);
+    fillLight.position.set(-5, 2, -4);
+    scene.add(fillLight);
+
+    const frontLight = new THREE.PointLight("#FFFFFF", 1.2);
+    frontLight.position.set(0, 2, 6);
+    scene.add(frontLight);
+
+    // MATERIALS
+    const steel = new THREE.MeshStandardMaterial({
+        color: "#AEB6BA",
+        metalness: 0.88,
+        roughness: 0.24
+    });
+
+    const darkSteel = new THREE.MeshStandardMaterial({
+        color: "#343A3D",
+        metalness: 0.78,
+        roughness: 0.3
+    });
+
+    const black = new THREE.MeshStandardMaterial({
+        color: "#202326",
+        metalness: 0.25,
+        roughness: 0.35
+    });
+
+    const brass = new THREE.MeshStandardMaterial({
+        color: "#B58A48",
+        metalness: 0.85,
+        roughness: 0.23
+    });
+
+    const filterMaterial = new THREE.MeshStandardMaterial({
+        color: "#E1D9C8",
+        metalness: 0.2,
+        roughness: 0.75,
+        wireframe: true
+    });
+
+    const pump = new THREE.Group();
+    scene.add(pump);
+
+    function cylinder(parent, rt, rb, height, material, x, y, z, segments = 64) {
+        const mesh = new THREE.Mesh(
+            new THREE.CylinderGeometry(rt, rb, height, segments),
+            material
+        );
+        mesh.position.set(x, y, z);
+        mesh.castShadow = true;
+        mesh.receiveShadow = true;
+        parent.add(mesh);
+        return mesh;
+    }
+
+    function box(parent, w, h, d, material, x, y, z) {
+        const mesh = new THREE.Mesh(
+            new THREE.BoxGeometry(w, h, d),
+            material
+        );
+        mesh.position.set(x, y, z);
+        mesh.castShadow = true;
+        mesh.receiveShadow = true;
+        parent.add(mesh);
+        return mesh;
+    }
+
+    // MAIN ELECTRIC FUEL PUMP
+    cylinder(pump, 0.57, 0.57, 1.85, steel, 0, 0.05, 0);
+
+    // Upper and lower end caps
+    cylinder(pump, 0.60, 0.60, 0.16, darkSteel, 0, 1.05, 0);
+    cylinder(pump, 0.55, 0.55, 0.12, steel, 0, 1.19, 0);
+    cylinder(pump, 0.57, 0.57, 0.16, darkSteel, 0, -0.90, 0);
+
+    // Body rings
+    cylinder(pump, 0.59, 0.59, 0.065, brass, 0, 0.63, 0);
+    cylinder(pump, 0.59, 0.59, 0.065, brass, 0, -0.55, 0);
+
+    // Top outlet neck
+    cylinder(pump, 0.19, 0.19, 0.34, black, 0.16, 1.42, 0);
+    cylinder(pump, 0.14, 0.14, 0.12, steel, 0.16, 1.65, 0);
+
+    // Electrical connector housing
+    box(pump, 0.43, 0.29, 0.36, black, -0.45, 1.27, 0);
+
+    // Connector terminals
+    for (let i = 0; i < 2; i++) {
+        cylinder(
+            pump, 0.055, 0.055, 0.22,
+            brass, -0.54 + i * 0.18, 1.48, 0, 24
+        );
+    }
+
+    // Bottom intake
+    cylinder(pump, 0.24, 0.24, 0.22, darkSteel, 0, -1.07, 0);
+    cylinder(pump, 0.39, 0.45, 0.22, steel, 0, -1.28, 0);
+
+    // Filter basket
+    const filter = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.40, 0.43, 0.48, 40, 12, true),
+        filterMaterial
+    );
+    filter.position.y = -1.59;
+    filter.castShadow = true;
+    pump.add(filter);
+
+    cylinder(pump, 0.42, 0.42, 0.08, steel, 0, -1.85, 0);
+
+    // Small metal details around upper cap
+    for (let i = 0; i < 8; i++) {
+        const a = i * Math.PI / 4;
+        cylinder(
+            pump, 0.035, 0.035, 0.045,
+            brass,
+            Math.cos(a) * 0.59,
+            1.07,
+            Math.sin(a) * 0.59,
+            16
+        );
+    }
+
+    // Enlarge the model as one complete object
+    pump.scale.setScalar(1.22);
+
+    // Ground and soft shadow
+    const ground = new THREE.Mesh(
+        new THREE.PlaneGeometry(100, 100),
+        new THREE.ShadowMaterial({ opacity: 0.13 })
+    );
+    ground.rotation.x = -Math.PI / 2;
+    ground.position.y = -2.48;
+    ground.receiveShadow = true;
+    scene.add(ground);
+
+    // AUTOMATIC ROTATION + USER CONTROLS
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.055;
+    controls.enablePan = false;
+    controls.autoRotate = true;
+    controls.autoRotateSpeed = 2.2;
+    controls.minDistance = 3.1;
+    controls.maxDistance = 8;
+    controls.target.set(0, -0.05, 0);
+    controls.update();
+
+    function resize() {
+        const w = viewer.clientWidth;
+        const h = viewer.clientHeight;
+        if (!w || !h) return;
+
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h);
+    }
+
+    const observer = new ResizeObserver(resize);
+    observer.observe(viewer);
+    resize();
+
+    loading.remove();
+
+    function animate() {
+        requestAnimationFrame(animate);
+        controls.update();
+        renderer.render(scene, camera);
+    }
+
+    animate();
+
+    console.log("AUTOVEX 3D fuel pump ready.");
+
+} catch (error) {
+    console.error("AUTOVEX 3D viewer error:", error);
+    loading.textContent = "Unable to load the 3D model. Check your internet connection.";
+}
+</script>
+</body>
+</html>

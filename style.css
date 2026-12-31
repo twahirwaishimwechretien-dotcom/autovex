@@ -4598,3 +4598,841 @@ body footer a:hover {
 #autovex-home-footer .home-footer-column .home-footer-contact {
     color: #E34A62 !important;
 }
+
+/* ==========================================
+   AUTOVEX — PREMIUM PRODUCT SHOWCASE FIX
+========================================== */
+
+body.marketplace-page .product-modal {
+    padding: 24px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    overflow-y: auto !important;
+}
+
+body.marketplace-page .product-modal-content {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr) !important;
+    width: min(100%, 980px) !important;
+    max-width: 980px !important;
+    max-height: 88vh !important;
+    min-width: 0 !important;
+    background: #F1E3CB !important;
+    border: 1px solid #D2BE9E !important;
+    border-radius: 16px !important;
+    overflow: auto !important;
+    box-shadow: 0 25px 80px rgba(48, 31, 23, 0.25) !important;
+    animation: autovexShowcaseEnter 0.35s ease both;
+}
+
+body.marketplace-page .product-modal-content > img {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    max-height: 650px !important;
+    object-fit: contain !important;
+    padding: 24px !important;
+    background: #E8D5B3 !important;
+}
+
+body.marketplace-page .modal-info {
+    min-width: 0 !important;
+    padding: 45px 34px !important;
+    align-self: center !important;
+    overflow-wrap: anywhere;
+}
+
+body.marketplace-page #modalCategory {
+    color: #A71938 !important;
+    font-weight: 800 !important;
+    letter-spacing: 1.5px !important;
+}
+
+body.marketplace-page #modalName {
+    color: #4A3428 !important;
+    font-size: clamp(24px, 3vw, 34px) !important;
+    line-height: 1.2 !important;
+}
+
+body.marketplace-page #modalDescription,
+body.marketplace-page #modalCondition,
+body.marketplace-page #modalCompatibility,
+body.marketplace-page #modalManufacturer,
+body.marketplace-page #modalPartNumber {
+    color: #806B58 !important;
+    line-height: 1.7 !important;
+}
+
+body.marketplace-page #modalPrice {
+    color: #A71938 !important;
+    font-size: 22px !important;
+    font-weight: 900 !important;
+}
+
+body.marketplace-page .product-modal-content .product-contact-btn {
+    display: inline-flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    padding: 14px 22px !important;
+    border-radius: 6px !important;
+    font-weight: 800 !important;
+}
+
+body.marketplace-page .close-modal {
+    top: 12px !important;
+    right: 12px !important;
+    z-index: 5 !important;
+}
+
+@keyframes autovexShowcaseEnter {
+    from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@media (max-width: 700px) {
+    body.marketplace-page .product-modal {
+        padding: 12px !important;
+        align-items: flex-start !important;
+    }
+
+    body.marketplace-page .product-modal-content {
+        grid-template-columns: minmax(0, 1fr) !important;
+        width: 100% !important;
+        max-width: 480px !important;
+        max-height: 94vh !important;
+        margin: auto !important;
+    }
+
+    body.marketplace-page .product-modal-content > img {
+        height: 280px !important;
+        max-height: 280px !important;
+        padding: 18px !important;
+    }
+
+    body.marketplace-page .modal-info {
+        padding: 26px 22px !important;
+    }
+
+    body.marketplace-page #modalName {
+        font-size: 25px !important;
+    }
+}
+
+/* ==========================================
+   AUTOVEX — FINAL PRODUCT SHOWCASE VISIBILITY
+========================================== */
+
+body.marketplace-page .product-modal {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    padding: 20px !important;
+    box-sizing: border-box !important;
+    align-items: center !important;
+    justify-content: center !important;
+    overflow-y: auto !important;
+    z-index: 99999 !important;
+}
+
+body.marketplace-page .product-modal-content {
+    position: relative !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr) !important;
+    width: min(100%, 1050px) !important;
+    height: auto !important;
+    max-height: calc(100vh - 40px) !important;
+    overflow-y: auto !important;
+    box-sizing: border-box !important;
+    background: #F1E3CB !important;
+}
+
+body.marketplace-page .product-modal-content > img {
+    position: relative !important;
+    display: block !important;
+    width: 100% !important;
+    height: min(75vh, 650px) !important;
+    max-height: 75vh !important;
+    min-height: 0 !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    padding: 15px !important;
+    box-sizing: border-box !important;
+    background: #E8D5B3 !important;
+}
+
+body.marketplace-page .product-modal-content .modal-info {
+    position: relative !important;
+    inset: auto !important;
+    transform: none !important;
+    width: auto !important;
+    height: auto !important;
+    min-width: 0 !important;
+    padding: 35px 30px !important;
+    box-sizing: border-box !important;
+    background: #F1E3CB !important;
+    color: #4A3428 !important;
+    align-self: center !important;
+    overflow-wrap: anywhere !important;
+}
+
+body.marketplace-page .product-modal-content .modal-info * {
+    max-width: 100%;
+}
+
+body.marketplace-page #modalName,
+body.marketplace-page #modalPrice {
+    color: #A71938 !important;
+}
+
+body.marketplace-page #modalDescription,
+body.marketplace-page #modalCondition,
+body.marketplace-page #modalCompatibility,
+body.marketplace-page #modalManufacturer,
+body.marketplace-page #modalPartNumber {
+    color: #4A3428 !important;
+    line-height: 1.7 !important;
+}
+
+body.marketplace-page .product-modal-content .close-modal {
+    position: absolute !important;
+    top: 10px !important;
+    right: 12px !important;
+    z-index: 10 !important;
+}
+
+@media (max-width: 700px) {
+    body.marketplace-page .product-modal {
+        padding: 10px !important;
+    }
+
+    body.marketplace-page .product-modal-content {
+        grid-template-columns: minmax(0, 1fr) !important;
+        width: 100% !important;
+        max-height: calc(100vh - 20px) !important;
+    }
+
+    body.marketplace-page .product-modal-content > img {
+        height: 38vh !important;
+        max-height: 38vh !important;
+    }
+
+    body.marketplace-page .product-modal-content .modal-info {
+        padding: 22px !important;
+    }
+}
+
+/* ==========================================
+   AUTOVEX — FULL-SCREEN 3D PRODUCT EXPERIENCE
+========================================== */
+
+body.marketplace-page .product-modal:has(.showcase-visual iframe) {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+    display: flex !important;
+    align-items: stretch !important;
+    justify-content: stretch !important;
+    background: #FFF9EF !important;
+    z-index: 999999 !important;
+}
+
+body.marketplace-page .product-modal:has(.showcase-visual iframe)
+.product-modal-content {
+    position: relative !important;
+    display: block !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    max-width: none !important;
+    max-height: none !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: #FFF9EF !important;
+    animation: none !important;
+}
+
+body.marketplace-page .product-modal:has(.showcase-visual iframe)
+.showcase-visual {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    background: #FFF9EF !important;
+}
+
+body.marketplace-page .product-modal:has(.showcase-visual iframe)
+.showcase-visual iframe {
+    position: absolute !important;
+    inset: 0 !important;
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 100% !important;
+    max-height: none !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+body.marketplace-page .product-modal:has(.showcase-visual iframe)
+.showcase-visual img,
+body.marketplace-page .product-modal:has(.showcase-visual iframe)
+.showcase-image-caption,
+body.marketplace-page .product-modal:has(.showcase-visual iframe)
+.modal-info {
+    display: none !important;
+}
+
+body.marketplace-page .product-modal:has(.showcase-visual iframe)
+.close-modal {
+    position: fixed !important;
+    top: 18px !important;
+    right: 20px !important;
+    z-index: 1000000 !important;
+}
+
+body.marketplace-page.modal-open {
+    overflow: hidden !important;
+}
+
+/* ==========================================
+   AUTOVEX — PRODUCT PHOTO DISPLAY FIX
+========================================== */
+
+body.marketplace-page .product-modal-content {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr) !important;
+    align-items: stretch !important;
+}
+
+body.marketplace-page .product-modal-content .showcase-visual {
+    display: flex !important;
+    position: relative !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 450px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    overflow: hidden !important;
+    background: #E8D5B3 !important;
+}
+
+body.marketplace-page .product-modal-content .showcase-visual img {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 450px !important;
+    max-height: 75vh !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    padding: 20px !important;
+    box-sizing: border-box !important;
+    background: #E8D5B3 !important;
+}
+
+body.marketplace-page .showcase-image-caption {
+    position: absolute !important;
+    bottom: 14px !important;
+    left: 18px !important;
+    z-index: 2 !important;
+}
+
+@media (max-width: 700px) {
+    body.marketplace-page .product-modal-content {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+
+    body.marketplace-page .product-modal-content .showcase-visual {
+        min-height: 280px !important;
+    }
+
+    body.marketplace-page .product-modal-content .showcase-visual img {
+        min-height: 280px !important;
+        max-height: 38vh !important;
+    }
+}
+/* ==========================================
+   AUTOVEX — PRODUCT DETAILS PHOTO FIX
+   ADD TO THE BOTTOM OF style.css
+========================================== */
+
+body.marketplace-page .product-modal-content {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr) !important;
+    align-items: stretch !important;
+    max-height: 90vh !important;
+    overflow-y: auto !important;
+}
+
+body.marketplace-page .product-modal-content .showcase-visual {
+    display: flex !important;
+    position: relative !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 450px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    overflow: hidden !important;
+    background: #E8D5B3 !important;
+}
+
+body.marketplace-page .product-modal-content .showcase-visual img {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 450px !important;
+    max-height: 75vh !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    padding: 20px !important;
+    box-sizing: border-box !important;
+    background: #E8D5B3 !important;
+}
+
+body.marketplace-page .showcase-image-caption {
+    position: absolute !important;
+    bottom: 14px !important;
+    left: 18px !important;
+    z-index: 2 !important;
+}
+
+@media (max-width: 700px) {
+    body.marketplace-page .product-modal-content {
+        grid-template-columns: minmax(0, 1fr) !important;
+        max-height: 92vh !important;
+    }
+
+    body.marketplace-page .product-modal-content .showcase-visual {
+        min-height: 280px !important;
+    }
+
+    body.marketplace-page .product-modal-content .showcase-visual img {
+        min-height: 280px !important;
+        max-height: 38vh !important;
+    }
+}
+
+/* ==========================================
+   AUTOVEX — AUTOMATIC 3D PRODUCT SHOWCASE
+   MARKETPLACE MODAL
+========================================== */
+
+body.marketplace-page.modal-open {
+    overflow: hidden;
+}
+
+body.marketplace-page .product-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    background: rgba(35, 25, 19, 0.78);
+    backdrop-filter: blur(7px);
+    overflow-y: auto;
+}
+
+body.marketplace-page .product-modal.is-open {
+    display: flex;
+}
+
+body.marketplace-page .product-modal-content {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    width: min(1150px, 100%);
+    max-height: 90vh;
+    overflow: auto;
+    background: #F1E3CB;
+    border: 1px solid rgba(74, 52, 40, 0.15);
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.3);
+}
+
+body.marketplace-page .close-modal {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 20;
+    width: 42px;
+    height: 42px;
+    border: none;
+    border-radius: 50%;
+    background: #A71938;
+    color: #FFF9EF;
+    font-size: 27px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+body.marketplace-page .close-modal:hover {
+    background: #80132B;
+}
+
+/* PRODUCT IMAGE AND 3D VIEWER */
+
+body.marketplace-page .showcase-visual {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-width: 0;
+    min-height: 550px;
+    overflow: hidden;
+    background: #FFF9EF;
+}
+
+body.marketplace-page .showcase-visual > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 550px;
+    max-height: 80vh;
+    object-fit: contain;
+    object-position: center;
+    padding: 25px;
+    box-sizing: border-box;
+}
+
+body.marketplace-page .showcase-visual .autovex-3d-frame {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 550px;
+    border: 0;
+    background: #FFF9EF;
+}
+
+body.marketplace-page .showcase-image-caption {
+    position: absolute;
+    left: 20px;
+    bottom: 18px;
+    z-index: 3;
+    padding: 9px 13px;
+    color: #4A3428;
+    background: rgba(241, 227, 203, 0.9);
+    font-size: 9px;
+    letter-spacing: 2px;
+    pointer-events: none;
+}
+
+/* PRODUCT INFORMATION */
+
+body.marketplace-page .modal-info {
+    min-width: 0;
+    padding: 55px 38px 35px;
+    overflow-y: auto;
+    color: #4A3428;
+    background: #F1E3CB;
+}
+
+body.marketplace-page .showcase-kicker {
+    display: block;
+    margin-bottom: 20px;
+    color: #A71938;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+body.marketplace-page #modalCategory {
+    display: block;
+    margin-bottom: 12px;
+    color: #806B58;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+body.marketplace-page #modalName {
+    margin-bottom: 15px;
+    color: #4A3428;
+    font-size: clamp(24px, 3vw, 36px);
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+}
+
+body.marketplace-page #modalDescription,
+body.marketplace-page #modalCompatibility {
+    color: #806B58;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+body.marketplace-page .showcase-specs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 25px 0;
+}
+
+body.marketplace-page .showcase-spec {
+    padding: 15px;
+    background: rgba(255, 249, 239, 0.8);
+    border: 1px solid rgba(74, 52, 40, 0.1);
+}
+
+body.marketplace-page .showcase-spec-label {
+    display: block;
+    margin-bottom: 8px;
+    color: #806B58;
+    font-size: 9px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+body.marketplace-page .showcase-spec-value {
+    display: block;
+    color: #4A3428;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+body.marketplace-page #modalPrice {
+    margin: 22px 0;
+    color: #A71938;
+    font-size: 22px;
+    letter-spacing: 1px;
+}
+
+body.marketplace-page #modalWhatsApp {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 14px 22px;
+    background: #A71938;
+    color: #FFF9EF;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    transition: background 0.2s ease;
+}
+
+body.marketplace-page #modalWhatsApp:hover {
+    background: #80132B;
+}
+
+body.marketplace-page .showcase-note {
+    margin-top: 18px;
+    color: #806B58;
+    font-size: 10px;
+    line-height: 1.7;
+}
+
+/* TABLET AND MOBILE */
+
+@media (max-width: 800px) {
+    body.marketplace-page .product-modal {
+        padding: 12px;
+    }
+
+    body.marketplace-page .product-modal-content {
+        grid-template-columns: minmax(0, 1fr);
+        max-height: 94vh;
+    }
+
+    body.marketplace-page .showcase-visual {
+        min-height: 350px;
+    }
+
+    body.marketplace-page .showcase-visual > img {
+        min-height: 350px;
+        max-height: 45vh;
+    }
+
+    body.marketplace-page .showcase-visual .autovex-3d-frame {
+        min-height: 350px;
+    }
+
+    body.marketplace-page .modal-info {
+        padding: 30px 24px;
+    }
+}
+
+@media (max-width: 480px) {
+    body.marketplace-page .showcase-visual {
+        min-height: 280px;
+    }
+
+    body.marketplace-page .showcase-visual > img {
+        min-height: 280px;
+    }
+
+    body.marketplace-page .showcase-visual .autovex-3d-frame {
+        min-height: 280px;
+    }
+
+    body.marketplace-page .showcase-specs {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+/* ==========================================
+   AUTOVEX — 3D VIEWER + ACTUAL PRODUCT PHOTO
+   FINAL DISPLAY FIX
+========================================== */
+
+body.marketplace-page .product-modal:has(.showcase-visual iframe) {
+    overflow-y: auto !important;
+    display: flex !important;
+    align-items: flex-start !important;
+    padding: 0 !important;
+}
+
+body.marketplace-page .product-modal:has(.showcase-visual iframe)
+.product-modal-content {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 100vh !important;
+    max-height: none !important;
+    overflow: visible !important;
+}
+
+body.marketplace-page .product-modal:has(.showcase-visual iframe)
+.showcase-visual {
+    position: relative !important;
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    padding: 0 !important;
+}
+
+/* 3D viewer */
+body.marketplace-page .product-modal:has(.showcase-visual iframe)
+.showcase-visual iframe {
+    position: relative !important;
+    display: block !important;
+    width: 100% !important;
+    height: 75vh !important;
+    min-height: 450px !important;
+    max-height: none !important;
+    flex: none !important;
+}
+
+/* Actual product photo section */
+body.marketplace-page .autovex-actual-product-photo {
+    position: relative !important;
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    padding: 35px 20px !important;
+    overflow: visible !important;
+    background: #E8D5B3 !important;
+}
+
+/* Make the actual photo visible */
+body.marketplace-page .autovex-actual-product-photo img {
+    display: block !important;
+    position: relative !important;
+    width: 100% !important;
+    height: 450px !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    padding: 15px !important;
+    background: #E8D5B3 !important;
+}
+
+/* Keep the close button visible */
+body.marketplace-page .product-modal:has(.showcase-visual iframe)
+.close-modal {
+    position: fixed !important;
+    top: 18px !important;
+    right: 20px !important;
+    z-index: 1000000 !important;
+}
+
+@media (max-width: 700px) {
+    body.marketplace-page .product-modal:has(.showcase-visual iframe)
+    .showcase-visual iframe {
+        height: 60vh !important;
+        min-height: 350px !important;
+    }
+
+    body.marketplace-page .autovex-actual-product-photo img {
+        height: 320px !important;
+    }
+}
+
+/* AUTOVEX — SHOW 3D MODEL AND REAL PRODUCT PHOTO */
+
+body.marketplace-page .product-modal:has(.showcase-visual iframe)
+.showcase-visual {
+    position: relative !important;
+    display: flex !important;
+    flex-direction: column !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+}
+
+body.marketplace-page .product-modal:has(.showcase-visual iframe)
+.showcase-visual iframe {
+    position: relative !important;
+    inset: auto !important;
+    display: block !important;
+    flex: none !important;
+    width: 100% !important;
+    height: 65vh !important;
+    min-height: 380px !important;
+    border: 0 !important;
+}
+
+body.marketplace-page .product-modal:has(.showcase-visual iframe)
+.showcase-visual img {
+    position: relative !important;
+    display: block !important;
+    flex: none !important;
+    width: 100% !important;
+    height: 420px !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    padding: 20px !important;
+    background: #E8D5B3 !important;
+}
+
+@media (max-width: 700px) {
+    body.marketplace-page .product-modal:has(.showcase-visual iframe)
+    .showcase-visual iframe {
+        height: 55vh !important;
+        min-height: 320px !important;
+    }
+
+    body.marketplace-page .product-modal:has(.showcase-visual iframe)
+    .showcase-visual img {
+        height: 300px !important;
+    }
+}

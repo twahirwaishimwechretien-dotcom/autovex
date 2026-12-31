@@ -1,0 +1,33 @@
+/* ==========================================================
+   AUTOVEX - ABOUT: founder block in the gold design
+   Same colours as your About page on Netlify:
+   name = gold gradient, role = orange, text = wine rose
+   ========================================================== */
+
+.av-founder-copy .av-label {
+    color: #d99a8d !important;
+    letter-spacing: 4px;
+}
+
+.av-founder-copy h3 {
+    background: linear-gradient(90deg, #f2c6a0, #d99a8d, #f5dfbd);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    font-weight: 800;
+    letter-spacing: 1px;
+    /* a thin brown edge so the gold stays readable on the cream */
+    filter: drop-shadow(0 1px 0 rgba(74, 52, 40, .35));
+}
+
+.av-founder-copy h4 {
+    color: #ff9638 !important;
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.av-founder-copy p:not(.av-label) {
+    color: #b45b62 !important;
+}

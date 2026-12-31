@@ -1,0 +1,89 @@
+/* ==========================================================
+   AUTOVEX - ONE PAGE: ONE CREAM EVERYWHERE
+   Uses the original Parts-collection palette across the page:
+   #E8D5B3 cream, #F1E3CB / #FFF9EF soft cream, #4A3428 brown,
+   #A71938 wine. Loaded last so it overrides the lighter cream.
+   ========================================================== */
+
+body.home-page { background: #E8D5B3; }
+
+/* menu, home sections */
+.home-header { background: #E8D5B3; border-bottom: 1px solid rgba(74, 52, 40, .14); }
+.home-featured { background: #E8D5B3; }
+.home-category-card { background: #F1E3CB; }
+.home-about { background: #E8D5B3; }
+.home-cta { background: #E8D5B3; }
+
+/* 3D parts story */
+.av-chapters { background: #E8D5B3; color: #4A3428; }
+.av-stage {
+    background:
+        radial-gradient(55% 60% at 70% 50%, rgba(241, 227, 203, .9) 0%, rgba(232, 213, 179, 0) 72%),
+        #E8D5B3;
+}
+.av-chap h2 { color: #4A3428; }
+.av-chap p.av-text { color: #6a5040; }
+.av-chip { background: #F1E3CB; color: #4A3428; border-color: rgba(74, 52, 40, .2); }
+.av-chip.is-dark { background: #4A3428; color: #F1E3CB; border-color: #4A3428; }
+
+/* vehicles */
+.av-vehicles { background: #E8D5B3; color: #4A3428; }
+.av-contact { background: #E8D5B3; color: #4A3428; }
+
+.av-head h2,
+.av-contact-copy h2,
+.av-subhead,
+.av-card h3,
+.av-vcard h3 { color: #4A3428; }
+
+.av-head h2 span,
+.av-contact-copy h2 span { color: #A71938; }
+
+.av-head p,
+.av-contact-copy p,
+.av-card > p,
+.av-note,
+.av-vcard p { color: #6a5040; }
+
+.av-card,
+.av-contact .av-card { background: #F1E3CB; border-color: rgba(74, 52, 40, .16); }
+
+.av-form input,
+.av-form select,
+.av-form textarea,
+.av-contact .av-form input,
+.av-contact .av-form textarea,
+.av-vehicles #vinEnquiryForm input,
+.av-vehicles #vinEnquiryForm textarea {
+    background: #FFF9EF;
+    color: #4A3428;
+    border-color: rgba(74, 52, 40, .22);
+}
+
+.av-vcard,
+.av-vehicles .product-card { background: #F1E3CB; border-color: rgba(74, 52, 40, .16); color: #4A3428; }
+.av-vehicles .product-card h3 { color: #4A3428; }
+.av-vehicles .product-card p { color: #6a5040; }
+.av-vcard img,
+.av-vehicles .compatible-product-image,
+.av-vehicles .product-image-placeholder { background: #4A3428; }
+
+/* Voltix car: much less cream over the photo, so the car stays visible */
+.av-vhero {
+    background-color: #E8D5B3;
+    background-image:
+        linear-gradient(90deg, #E8D5B3 0%, rgba(232, 213, 179, .95) 28%, rgba(232, 213, 179, .5) 44%, rgba(232, 213, 179, 0) 62%),
+        linear-gradient(0deg, #E8D5B3 0%, rgba(232, 213, 179, 0) 16%),
+        url("voltix-inferno-front.jpg");
+}
+
+.av-vhero .av-card { background: rgba(241, 227, 203, .93); }
+
+@media (max-width: 800px) {
+    .av-vhero {
+        background-image:
+            linear-gradient(90deg, rgba(232, 213, 179, .94), rgba(232, 213, 179, .8)),
+            linear-gradient(0deg, #E8D5B3 0%, rgba(232, 213, 179, 0) 40%),
+            url("voltix-inferno-front.jpg");
+    }
+}
